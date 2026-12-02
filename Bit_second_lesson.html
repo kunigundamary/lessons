@@ -1,0 +1,1232 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Урок 2: движения, цвета, цифры и эмоции с роботом Битом</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Comfortaa:wght@600;700&family=Nunito:wght@600;800;900&display=swap" rel="stylesheet">
+<style>
+:root{--cream:#FFF8EC;--sky:#8FD3F4;--grass:#7BC67B;--coral:#FF7F6B;--sun:#FFD25A;--brown:#8B5E3C;--ink:#3b2a1e;--muted:#9b7f66;--shadow:0 5px 0 rgba(139,94,60,.10),0 10px 24px rgba(139,94,60,.12)}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:'Nunito','Trebuchet MS',Arial,sans-serif;background:var(--cream);color:var(--ink);font-size:18px;line-height:1.45;-webkit-tap-highlight-color:transparent}
+h1,h2,h3{font-family:'Comfortaa','Nunito',sans-serif;margin:.2em 0 .4em;line-height:1.2}
+h2{font-size:30px}h3{font-size:22px}
+header.top{position:sticky;top:0;z-index:30;background:rgba(255,248,236,.96);border-bottom:3px dashed #f1dcc0;padding:6px 12px}
+.toprow{display:flex;align-items:center;gap:10px;flex-wrap:wrap;justify-content:space-between;max-width:1100px;margin:0 auto}
+.brand{font:800 20px 'Comfortaa',sans-serif}
+.stars{font-size:24px;font-weight:900;background:#fff;border-radius:30px;padding:4px 16px;box-shadow:var(--shadow)}
+details.settings{position:relative}
+details.settings summary{list-style:none;cursor:pointer;font-size:24px;background:#fff;border-radius:50%;width:44px;height:44px;display:grid;place-items:center;box-shadow:var(--shadow)}
+details.settings summary::-webkit-details-marker{display:none}
+.setbox{position:absolute;right:0;top:52px;background:#fff;border-radius:20px;padding:14px;box-shadow:var(--shadow);width:min(92vw,360px);font-size:15px;z-index:40}
+.setbox label{display:block;margin:6px 0}
+.setbox select,.setbox input{width:100%;font:inherit;padding:6px;border-radius:10px;border:2px solid #eadcc8}
+nav.tabs{display:flex;gap:6px;overflow-x:auto;padding:8px 2px 4px;max-width:1100px;margin:0 auto;scrollbar-width:thin}
+.tabbtn{flex:0 0 auto;border:none;border-radius:18px;padding:8px 14px;font:800 15px 'Nunito',sans-serif;background:#fff;color:var(--ink);box-shadow:0 3px 0 #ead6bb;cursor:pointer}
+.tabbtn.active{background:var(--sun)}
+main{max-width:1000px;margin:0 auto;padding:12px 14px 60px}
+.tab{display:none}
+.tab.active{display:block;animation:fadein .35s}
+.card{background:#fff;border-radius:28px;padding:20px;margin:16px 0;box-shadow:var(--shadow)}
+.btn{border:none;border-radius:20px;padding:12px 20px;font:800 18px 'Nunito',sans-serif;cursor:pointer;background:var(--sky);color:#16324a;box-shadow:0 4px 0 rgba(0,0,0,.15);transition:transform .08s;touch-action:manipulation}
+.btn:active{transform:translateY(3px);box-shadow:0 1px 0 rgba(0,0,0,.15)}
+.btn.sun{background:var(--sun);color:#4a3300}.btn.coral{background:var(--coral);color:#fff}.btn.grass{background:var(--grass);color:#fff}.btn.ghost{background:#f4ece0;color:var(--ink)}
+.btn.small{padding:7px 12px;font-size:15px;border-radius:14px}
+.btn.next{display:block;margin:24px auto 0;font-size:22px;background:var(--grass);color:#fff;padding:14px 34px}
+.row{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+.center{text-align:center}.small{font-size:15px}.muted{color:var(--muted)}
+.hint{background:#FFF3D6;border-left:6px solid var(--sun);border-radius:14px;padding:10px 14px;margin:10px 0}
+.teacher{background:#EEF7FB;border-left:6px solid var(--sky);border-radius:14px;padding:10px 14px;margin:10px 0;font-size:16px}
+.teacher::before{content:'Для учителя: ';font-weight:900}
+.tr{color:#b0612e;font-weight:700}
+.bubble{position:relative;background:#fff;border:3px solid var(--ink);border-radius:24px;padding:10px 18px;font:800 22px 'Nunito',sans-serif;display:inline-block}
+.bubble.left::after{content:'';position:absolute;left:-16px;top:24px;border:8px solid transparent;border-right-color:var(--ink)}
+.mascot{cursor:pointer;user-select:none}
+input.field,textarea.field{font:inherit;font-size:20px;padding:10px 14px;border-radius:16px;border:3px solid #eadcc8;background:#fffdf8;width:100%;max-width:360px}
+textarea.field{max-width:100%;min-height:90px;font-size:16px}
+.tile{background:#fff;border:3px solid #f0e2cf;border-radius:22px;padding:12px;text-align:center;cursor:pointer;user-select:none;transition:transform .12s;touch-action:manipulation}
+.tile:hover{transform:translateY(-3px)}
+.tile.sel{border-color:var(--coral);background:#FFF0EC}
+.tile .em{font-size:54px;line-height:1.1}
+.grid{display:grid;gap:12px;grid-template-columns:repeat(auto-fill,minmax(140px,1fr))}
+.grid.sm{grid-template-columns:repeat(auto-fill,minmax(100px,1fr))}
+.shake{animation:shake .45s}.bounce{animation:bounce .6s}.wiggle{animation:wiggle .6s}
+@keyframes shake{0%,100%{transform:translateX(0)}20%,60%{transform:translateX(-10px)}40%,80%{transform:translateX(10px)}}
+@keyframes bounce{0%,100%{transform:scale(1)}30%{transform:scale(1.18)}60%{transform:scale(.95)}}
+@keyframes wiggle{0%,100%{transform:rotate(0)}25%{transform:rotate(-8deg)}75%{transform:rotate(8deg)}}
+@keyframes fadein{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@keyframes fall{from{transform:translateY(0) rotate(0)}to{transform:translateY(110vh) rotate(540deg)}}
+.confetti{position:fixed;top:-50px;font-size:32px;pointer-events:none;z-index:99;animation:fall 2s linear forwards}
+.toast{position:fixed;left:50%;top:42%;transform:translate(-50%,-50%) scale(.4);font:900 56px 'Comfortaa',sans-serif;color:var(--coral);text-shadow:0 4px 0 #fff,0 0 24px #fff;opacity:0;pointer-events:none;z-index:100;transition:.25s;white-space:nowrap}
+.toast.show{opacity:1;transform:translate(-50%,-50%) scale(1)}
+.karaoke .k-lines{margin:14px 0;padding:10px;background:#FFFCF5;border-radius:20px}
+.k-line{font-size:28px;font-weight:800;padding:6px 12px;border-radius:14px;cursor:pointer;line-height:1.6}
+.k-line:hover{background:#FFF3D6}
+.syl{border-radius:8px;transition:background .1s}
+.syl.on{background:var(--sun);box-shadow:0 0 0 4px var(--sun);color:#000}
+.syl.done{color:#b9a18a}
+.k-ctrl select{font:inherit;border-radius:10px;padding:4px}
+.progress{height:14px;background:#f3e6d3;border-radius:10px;overflow:hidden}
+.progress>div{height:100%;background:var(--grass);width:0;transition:width .3s}
+table.words{border-collapse:collapse;width:100%;font-size:17px}
+table.words td,table.words th{border-bottom:2px dashed #eadcc8;padding:7px 8px;text-align:left}
+.check{display:flex;gap:12px;align-items:center;padding:10px 12px;border-radius:16px;background:#FFFCF5;margin:8px 0;cursor:pointer;font-size:18px}
+.check input{width:28px;height:28px;accent-color:var(--grass)}
+@media(max-width:620px){body{font-size:16px}h2{font-size:24px}.k-line{font-size:21px}.tile .em{font-size:44px}.btn{font-size:16px;padding:10px 16px}.toast{font-size:38px}}
+@media print{
+  body.printing{background:#fff}
+  body.printing header.top,body.printing .noprint{display:none!important}
+  body.printing *{visibility:hidden}
+  body.printing .print-target,body.printing .print-target *{visibility:visible}
+  body.printing .print-target{position:absolute;left:0;top:0;width:100%;box-shadow:none;margin:0;padding:0 6mm}
+  @page{size:A4;margin:12mm}
+}
+
+/* ===== lesson 8 ===== */
+.bit{width:170px;height:190px}
+.bit .eye{transform-box:fill-box;transform-origin:center;animation:blink 4s infinite}
+.bit .ant{animation:glow 1.5s infinite alternate}
+.bit.talk{animation:jump .5s}
+@keyframes blink{0%,92%,100%{transform:scaleY(1)}95%{transform:scaleY(.1)}}
+@keyframes glow{from{fill:#FF7F6B}to{fill:#FFD25A}}
+@keyframes jump{0%,100%{transform:translateY(0)}40%{transform:translateY(-24px)}}
+.lvl{background:#fff;border-radius:30px;padding:4px 14px;box-shadow:var(--shadow);font-weight:900;display:flex;align-items:center;gap:8px}
+.lvl .bar{width:90px;height:12px;background:#f3e6d3;border-radius:8px;overflow:hidden}
+.lvl .bar div{height:100%;background:var(--grass);width:0;transition:width .3s}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+@media(max-width:760px){.two{grid-template-columns:1fr}}
+.player{background:linear-gradient(135deg,#2E5E8C,#4A90E2);color:#fff;border-radius:26px;padding:18px;position:sticky;top:120px;box-shadow:var(--shadow)}
+.player h3{color:#FFD25A;margin-top:0}
+.player .av{font-size:70px;text-align:center;background:rgba(255,255,255,.15);border-radius:20px;padding:6px}
+.player .pl{margin:6px 0;font-size:17px}
+.player .pl b{color:#FFD25A;font-family:'Comfortaa',sans-serif}
+.q{background:#FFFCF5;border-radius:18px;padding:12px 14px;margin:10px 0}
+.q h4{margin:0 0 8px;font-size:18px}
+.chip{display:inline-block;border:2px solid #eadcc8;background:#fff;border-radius:16px;padding:6px 12px;margin:3px;cursor:pointer;font-weight:800;user-select:none}
+.chip.sel{background:var(--sun);border-color:var(--sun)}
+.flip{perspective:800px;cursor:pointer;min-height:150px}
+.flip .in{position:relative;width:100%;height:100%;min-height:150px;transition:transform .5s;transform-style:preserve-3d}
+.flip.on .in{transform:rotateY(180deg)}
+.flip .f,.flip .b{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:22px;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:10px;text-align:center}
+.flip .f{background:#fff;border:3px solid #f0e2cf;font:900 28px 'Comfortaa',sans-serif}
+.flip .b{background:#FFF3D6;transform:rotateY(180deg);font-size:16px}
+.flip.big{min-height:210px}.flip.big .in{min-height:210px}
+.flip.big .f{font-size:22px}.flip.big .f .em{font-size:56px}
+.yn{display:flex;gap:6px;margin-top:6px}
+.letters{display:grid;grid-template-columns:repeat(auto-fill,minmax(78px,1fr));gap:10px}
+.lt{background:#fff;border:3px solid #f0e2cf;border-radius:18px;text-align:center;padding:8px 2px;cursor:pointer;font:900 30px 'Comfortaa',sans-serif;user-select:none;transition:transform .1s}
+.lt small{display:block;font:800 13px 'Nunito',sans-serif;color:#b0612e}
+.lt.vow{background:#FFF0EC}
+.lt.on{background:var(--sun);transform:scale(1.12);border-color:var(--sun)}
+.lpanel{display:flex;gap:18px;align-items:center;justify-content:center;flex-wrap:wrap;min-height:130px}
+.lpanel .L{font:900 90px 'Comfortaa',sans-serif;color:var(--coral)}
+.lpanel .em{font-size:80px}
+.lpanel .w{font:900 34px 'Comfortaa',sans-serif}
+.qbig{font:900 70px 'Comfortaa',sans-serif;text-align:center;min-height:100px}
+.opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:12px;margin-top:10px}
+.opt{background:#fff;border:3px solid #eadcc8;border-radius:20px;padding:14px;font:900 28px 'Comfortaa',sans-serif;text-align:center;cursor:pointer;user-select:none}
+.opt.right{background:#DDF5DD;border-color:var(--grass)}
+.opt.ru{font:800 20px 'Nunito',sans-serif}
+.phr{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:12px}
+.ph{background:#fff;border:3px solid #f0e2cf;border-radius:22px;padding:12px 14px;cursor:pointer}
+.ph .en{font:900 22px 'Comfortaa',sans-serif}
+.ph .h{font-size:14px;color:var(--muted);margin-top:4px}
+.chat{background:#E9F3FA;border-radius:24px;padding:14px;min-height:280px;max-height:460px;overflow-y:auto}
+.msg{width:fit-content;max-width:78%;padding:10px 14px;border-radius:20px;margin:8px 0;font-weight:800;font-size:19px;animation:fadein .3s}
+.msg.bot{background:#fff;border-bottom-left-radius:4px}
+.msg.me{background:var(--grass);color:#fff;margin-left:auto;border-bottom-right-radius:4px}
+.replies{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px}
+.slots{min-height:64px;border:3px dashed #eadcc8;border-radius:18px;padding:8px;display:flex;flex-wrap:wrap;gap:8px;align-items:center;background:#FFFCF5}
+.wt{background:var(--sky);color:#16324a;border-radius:14px;padding:8px 14px;font:900 22px 'Comfortaa',sans-serif;cursor:pointer;user-select:none;box-shadow:0 3px 0 rgba(0,0,0,.12)}
+.wt.used{visibility:hidden}
+.timer{height:16px;background:#f3e6d3;border-radius:10px;overflow:hidden;margin:10px 0}
+.timer div{height:100%;background:var(--coral);width:100%;transition:width 1s linear}
+.testsheet{font-size:16px}
+.testsheet .line{border-bottom:2px solid #555;display:inline-block;min-width:200px;height:22px}
+.testsheet .box{display:inline-block;width:34px;height:34px;border:2px solid #555;border-radius:6px;margin:0 3px;vertical-align:middle}
+.testsheet table td{padding:6px 10px;font-size:17px}
+
+/* ===== lesson 2 ===== */
+.tile.on{background:var(--sun);border-color:var(--sun);transform:scale(1.06)}
+.tile .tw{font:900 22px 'Comfortaa',sans-serif;margin-top:4px}
+.tile .tr{font-size:15px}
+.tile .nstars{font-size:12px;line-height:1.15;word-break:break-all;min-height:28px}
+.sw{display:inline-block;width:64px;height:64px;border-radius:50%;border:3px solid rgba(0,0,0,.18);vertical-align:middle}
+.opt .sw{width:54px;height:54px}
+.opt.emo{font-size:46px;padding:8px}
+.bitrow{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-bottom:6px}
+.bitrow .bit{width:110px;height:124px}
+.bitm{cursor:pointer;user-select:none}
+.mods{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin-top:10px}
+.mod{background:#fff;border:3px dashed #eadcc8;border-radius:22px;padding:10px;text-align:center}
+.mod .em{font-size:40px}
+.mod.full{border:3px solid var(--grass);background:#EAF8EA}
+.cmd{text-align:center;min-height:170px;padding:8px}
+.cmd .em{font-size:80px;line-height:1.1}
+.cmd .big{font:900 32px 'Comfortaa',sans-serif}
+.cmd details{margin-top:8px;font-size:15px;color:var(--muted)}
+.rocketbox{height:110px;overflow:hidden;text-align:center}
+.rocket{font-size:70px;display:inline-block;transition:transform 1.6s ease-in,opacity 1.6s}
+.rocket.go{transform:translateY(-140px);opacity:0}
+.mpic{font-size:34px}
+.msg.bot{max-width:90%}
+.btn.bigopt{font-size:40px;padding:6px 22px}
+.mem .flip,.mem .flip .in{min-height:96px}
+.mem .flip .f{font-size:30px}
+.mem .flip .b{font:900 22px 'Comfortaa',sans-serif;background:#FFF3D6}
+.paintwrap{display:flex;justify-content:center}
+.paintwrap .bit{width:190px;height:212px}
+.wgrp{margin:6px 0 14px}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="toprow">
+    <div class="brand">🤖 Урок 2 с роботом Битом</div>
+    <div class="row">
+      <div class="lvl"><span>Level <span id="lvlN">1</span></span><div class="bar"><div id="lvlBar"></div></div><span>⭐ <span class="starCount">0</span></span></div>
+      <div class="lvl" title="Заряженные модули Бита">🔋 <span id="battN">0</span>/4</div>
+      <details class="settings noprint">
+        <summary title="Настройки">⚙️</summary>
+        <div class="setbox">
+          <label>Голос<select id="voiceSel"></select></label>
+          <label>Скорость речи<select id="rateSel"><option value="0.7">очень медленно</option><option value="0.85">спокойно</option><option value="1">обычно</option></select></label>
+          <label>Имя учителя (по-английски)<input id="teacherName" value="Maria"></label>
+          <button class="btn small ghost" id="resetStars">Обнулить очки</button>
+          <p class="small muted">Каждые 10 звезд: новый уровень. Голос и скорость запоминаются.</p>
+        </div>
+      </details>
+    </div>
+  </div>
+  <nav class="tabs">
+    <button class="tabbtn">🤖 Старт</button>
+    <button class="tabbtn">🏃 Движения</button>
+    <button class="tabbtn">🎨 Цвета</button>
+    <button class="tabbtn">🔢 Цифры</button>
+    <button class="tabbtn">😊 Эмоции</button>
+    <button class="tabbtn">💬 Диалоги</button>
+    <button class="tabbtn">⏱ Битва на время</button>
+    <button class="tabbtn">🏠 Домашка</button>
+    <button class="tabbtn">📋 Учителю</button>
+  </nav>
+</header>
+
+<main>
+<!-- ============ 0. START ============ -->
+<section class="tab">
+  <details class="card noprint">
+    <summary><b>План урока на 60 минут</b> (для учителя, нажми, чтобы открыть)</summary>
+    <ol>
+      <li>Разминка и повтор прошлого урока (чат, домашка, ABC): 5 минут</li>
+      <li>Движения: слова, песенка, «Bit says», квиз, мини-чат: 12 минут</li>
+      <li>Цвета: слова, песенка, «Покрась Бита», охота за цветом, мини-чат: 10 минут</li>
+      <li>Цифры: слова, песенка, «Сколько?», ракета, мини-чат: 10 минут</li>
+      <li>Эмоции: слова, песенка, угадай лицо, мини-чат: 10 минут</li>
+      <li>Диалоги с Битом и «Собери фразу»: 8 минут</li>
+      <li>Битва на время и домашка: 5 минут</li>
+    </ol>
+    <p>Логика урока: сначала <b>делаем</b> (движения), потом <b>видим</b> (цвета), потом <b>считаем</b> (цифры), потом <b>чувствуем</b> (эмоции). Каждый модуль устроен одинаково: слова, песенка, квиз, игра, мини-чат с Битом. Ребенок быстро привыкает к порядку и меньше устает. Заряженный модуль дает Биту батарейку 🔋.</p>
+    <p><b>Если урок 45 минут:</b> в каждом модуле оставь слова, песенку, квиз и мини-чат. «Мемори», «Собери фразу» и «Охоту за цветом» перенеси на следующий раз, Битву сыграй один раз. <b>Если ребенок устал:</b> два модуля сегодня, два на следующем уроке. Батарейки и звезды сохраняются.</p>
+  </details>
+
+  <div class="card center">
+    <div class="row" style="justify-content:center">
+      <div class="mascot" id="bit1"></div>
+      <div class="bubble left" id="bitSay">Hello again!</div>
+    </div>
+    <p class="muted">Бит перезагрузился и забыл четыре модуля. Заряжай их по очереди, и он заговорит гораздо лучше!</p>
+    <div class="mods" id="mods"></div>
+    <div class="row" style="justify-content:center;margin-top:12px">
+      <button class="btn sun" id="tHello">👩‍🏫 Hello! I'm <span class="tName">Maria</span>.</button>
+      <button class="btn" id="bitHello">🤖 Hello again!</button>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>🔁 Вспоминаем прошлый урок</h2>
+    <div class="q"><h4>Как зовут ученика? (Бит будет называть его по имени)</h4>
+      <input class="field" id="kidName" placeholder="Имя">
+      <div class="small muted" style="margin-top:6px">Если файл первого урока открывали в этом же браузере, имя подставится само.</div>
+    </div>
+    <div class="teacher">Спроси про домашку: какие три английских слова нашел дома? Спойте вместе ABC без подсказок. Если ABC еще шатается, не страшно: это тоже повод для пары минут повтора.</div>
+    <div class="chat" id="chatW"></div>
+    <div class="replies" id="repW"></div>
+    <div class="row" style="margin-top:12px"><button class="btn sun" id="startW">▶ Начать чат</button></div>
+  </div>
+  <button class="btn next">Движения ➜</button>
+</section>
+
+<!-- ============ 1. MOVES ============ -->
+<section class="tab">
+  <div class="card">
+    <div class="bitrow"><div class="bitm" data-say="Stand up!|Sit down!|Jump, jump, jump!|Let's move!"></div><div class="bubble left bsay">Let's move!</div></div>
+    <h2>🏃 Движения</h2>
+    <p>Нажми на карточку, послушай и покажи движение всем телом. Слово запоминается быстрее, когда его делаешь!</p>
+    <div id="gMv"></div>
+    <div class="teacher">Показывай каждое слово телом вместе с учеником. На слове <b>stop</b> всегда замираем как статуя.</div>
+  </div>
+  <div class="card">
+    <h3>🎵 Песенка «Bit Moves»</h3>
+    <div class="hint">Мелодия как у «London Bridge Is Falling Down». Слова подсвечиваются, а карточки сверху загораются. Поем и показываем движения!</div>
+    <div id="kMv"></div>
+  </div>
+  <div class="card">
+    <h2>👂 Что сказал Бит?</h2>
+    <p>Бит называет движение. Найди нужную картинку!</p>
+    <div class="opts" id="mvOpts"></div>
+    <div class="row" style="justify-content:center;margin-top:12px"><button class="btn sun" id="mvStart">▶ Начать</button><button class="btn" id="mvRep">🔊 Еще раз</button><b id="mvInfo"></b></div>
+  </div>
+  <div class="card center">
+    <h2>🎮 Bit says</h2>
+    <p>Выполняй команду только если Бит сказал <b>«Bit says»</b>. Если команда без этих слов, замри! Потом меняемся: ученик командует учителем.</p>
+    <div class="cmd" id="bsCard"><div class="muted">Нажми кнопку</div></div>
+    <div class="row" style="justify-content:center"><button class="btn sun" id="bsNext">🎲 Следующая команда</button><button class="btn" id="bsRep">🔊 Еще раз</button><button class="btn grass" id="bsStar">⭐ Молодец!</button></div>
+  </div>
+  <div class="card">
+    <h2>💬 Чат с Битом: Can you jump?</h2>
+    <p>Бит спрашивает, что ты умеешь. Отвечай!</p>
+    <div class="chat" id="chatMv"></div><div class="replies" id="repMv"></div>
+    <div class="row" style="margin-top:12px"><button class="btn sun" id="startMv">▶ Начать чат</button></div>
+    <div class="teacher">Новая фраза-заготовка: <b>I can ...</b> («я умею ...»). Повторяйте как целое: «Ай кэн джамп».</div>
+  </div>
+  <button class="btn next">Цвета ➜</button>
+</section>
+
+<!-- ============ 2. COLORS ============ -->
+<section class="tab">
+  <div class="card">
+    <div class="bitrow"><div class="bitm" data-say="Red!|Blue!|Green!|Yellow!|I like colors!"></div><div class="bubble left bsay">I like colors!</div></div>
+    <h2>🎨 Цвета</h2>
+    <p>Нажимай на кружки и слушай. Запомни особенность: <b>blue</b> значит и синий, и голубой.</p>
+    <div id="gCl"></div>
+    <div class="teacher">Цвета удобно связывать с предметами в комнате: показывай и говори «It's red».</div>
+  </div>
+  <div class="card">
+    <h3>🎵 Песенка «Rainbow Bit»</h3>
+    <div class="hint">Мелодия как у «Frère Jacques» («Are You Sleeping?»). В песенке встречаются все десять цветов, они подсвечиваются в карточках.</div>
+    <div id="kCl"></div>
+  </div>
+  <div class="card">
+    <h2>🖌 Покрась Бита</h2>
+    <p>Бит просит покрасить его в нужный цвет. Выбери правильную краску!</p>
+    <div class="paintwrap" id="paintBit"></div>
+    <div class="opts" id="clOpts"></div>
+    <div class="row" style="justify-content:center;margin-top:12px"><button class="btn sun" id="clStart">▶ Начать</button><button class="btn" id="clRep">🔊 Еще раз</button><b id="clInfo"></b></div>
+  </div>
+  <div class="card center">
+    <h2>🔍 Охота за цветом</h2>
+    <p>Бит просит найти в комнате что-нибудь нужного цвета. Найди и скажи: <b>I see red!</b></p>
+    <div class="cmd" id="huntCard"><div class="muted">Нажми кнопку</div></div>
+    <div class="row" style="justify-content:center"><button class="btn sun" id="huntNext">🎲 Новый цвет</button><button class="btn" id="huntRep">🔊 Еще раз</button><button class="btn grass" id="huntStar">⭐ Нашел!</button></div>
+  </div>
+  <div class="card">
+    <h2>💬 Чат с Битом: What color is it?</h2>
+    <div class="chat" id="chatCl"></div><div class="replies" id="repCl"></div>
+    <div class="row" style="margin-top:12px"><button class="btn sun" id="startCl">▶ Начать чат</button></div>
+    <div class="teacher">Фразы-заготовки: <b>It's red.</b> и <b>My favourite color is blue.</b> Последний вопрос чата без неправильного ответа: пусть ученик выберет свой цвет.</div>
+  </div>
+  <button class="btn next">Цифры ➜</button>
+</section>
+
+<!-- ============ 3. NUMBERS ============ -->
+<section class="tab">
+  <div class="card">
+    <div class="bitrow"><div class="bitm" data-say="One, two, three!|Ten, nine, eight!|Blast off!|Let's count!"></div><div class="bubble left bsay">Let's count!</div></div>
+    <h2>🔢 Цифры от 1 до 10</h2>
+    <p>Нажимай на цифры и слушай. Считай вслух и хлопай на каждое число.</p>
+    <div id="gNm"></div>
+    <div class="teacher">Со словом <b>three</b> язык чуть выглядывает между зубами, как у змейки. Попросите ученика показать число пальцами: так цифры закрепляются быстрее.</div>
+  </div>
+  <div class="card">
+    <h3>🎵 Песенка «Blast Off»</h3>
+    <div class="hint">Мелодия как у «Twinkle, Twinkle, Little Star», она знакома по первому уроку. Считаем вверх, потом вниз и запускаем ракету!</div>
+    <div id="kNm"></div>
+  </div>
+  <div class="card">
+    <h2>🍎 Сколько?</h2>
+    <p>Посчитай предметы и выбери цифру. Бит спрашивает: How many?</p>
+    <div class="qbig" id="nmPic" style="font-size:40px;line-height:1.3">❔</div>
+    <div class="opts" id="nmOpts"></div>
+    <div class="row" style="justify-content:center;margin-top:12px"><button class="btn sun" id="nmStart">▶ Начать</button><button class="btn" id="nmRep">🔊 Еще раз</button><b id="nmInfo"></b></div>
+  </div>
+  <div class="card center">
+    <h2>🚀 Запусти ракету</h2>
+    <p>Нажимай на цифры по порядку. Каждую цифру Бит произносит. В конце ракета улетает!</p>
+    <div class="rocketbox"><div class="rocket" id="rocket">🚀</div></div>
+    <div class="opts" id="rocketPad" style="grid-template-columns:repeat(5,1fr)"></div>
+    <div class="row" style="justify-content:center;margin-top:12px"><button class="btn sun" id="rkDown">▶ Обратный отсчет 10→1</button><button class="btn" id="rkUp">▶ Считаем 1→10</button><b id="rocketInfo"></b></div>
+  </div>
+  <div class="card">
+    <h2>🃏 Мемори: цифра и слово</h2>
+    <p>Открывай по две карточки. Найди пару: цифра и ее английское слово.</p>
+    <div id="memNm" class="mem"></div>
+  </div>
+  <div class="card">
+    <h2>💬 Чат с Битом: How many?</h2>
+    <div class="chat" id="chatNm"></div><div class="replies" id="repNm"></div>
+    <div class="row" style="margin-top:12px"><button class="btn sun" id="startNm">▶ Начать чат</button></div>
+    <div class="teacher">В чате повторяется вопрос из первого урока: <b>How old are you?</b> Теперь ответ с новыми числами. Все варианты в этом вопросе правильные.</div>
+  </div>
+  <button class="btn next">Эмоции ➜</button>
+</section>
+
+<!-- ============ 4. EMOTIONS ============ -->
+<section class="tab">
+  <div class="card">
+    <div class="bitrow"><div class="bitm" data-say="I'm happy!|I'm tired.|I'm hungry!|How are you?"></div><div class="bubble left bsay">How are you?</div></div>
+    <h2>😊 Эмоции</h2>
+    <p>Бит всегда спрашивал «How are you?» и слышал только «fine». Пора научиться отвечать по-разному!</p>
+    <div id="gEm"></div>
+    <div class="teacher">Для каждого слова вместе с учеником делайте лицо или жест. Фраза-заготовка: <b>I'm happy.</b> («Айм хэпи»).</div>
+  </div>
+  <div class="card">
+    <h3>🎵 Песенка «How Are You, Bit?»</h3>
+    <div class="hint">Мелодия как у «Mary Had a Little Lamb». В конце песни Бит спрашивает «How are you?», и все отвечают «I'm fine!».</div>
+    <div id="kEm"></div>
+  </div>
+  <div class="card">
+    <h2>😮 Какое лицо?</h2>
+    <p>Бит говорит, что он чувствует. Найди подходящее лицо!</p>
+    <div class="opts" id="emOpts"></div>
+    <div class="row" style="justify-content:center;margin-top:12px"><button class="btn sun" id="emStart">▶ Начать</button><button class="btn" id="emRep">🔊 Еще раз</button><b id="emInfo"></b></div>
+  </div>
+  <div class="card center">
+    <h2>🎭 Покажи лицо</h2>
+    <p>Бит называет чувство. Сделай такое лицо и ответь: <b>I'm ...</b></p>
+    <div class="cmd" id="feCard"><div class="muted">Нажми кнопку</div></div>
+    <div class="row" style="justify-content:center"><button class="btn sun" id="feNext">🎲 Новое чувство</button><button class="btn" id="feRep">🔊 Еще раз</button><button class="btn grass" id="feStar">⭐ Молодец!</button></div>
+  </div>
+  <div class="card">
+    <h2>🃏 Мемори: лицо и слово</h2>
+    <div id="memEm" class="mem"></div>
+  </div>
+  <div class="card">
+    <h2>💬 Чат с Битом: How are you?</h2>
+    <p>Здесь нет неправильных ответов в первом вопросе: отвечай как есть!</p>
+    <div class="chat" id="chatEm"></div><div class="replies" id="repEm"></div>
+    <div class="row" style="margin-top:12px"><button class="btn sun" id="startEm">▶ Начать чат</button></div>
+  </div>
+  <button class="btn next">Диалоги ➜</button>
+</section>
+
+<!-- ============ 5. DIALOGUES ============ -->
+<section class="tab">
+  <div class="card">
+    <h2>💬 Новые фразы</h2>
+    <p>Нажми на фразу, послушай и повтори как робот, а потом как диктор новостей.</p>
+    <div class="phr" id="phrases"></div>
+  </div>
+  <div class="card">
+    <h2>🤖 Большой разговор с Битом</h2>
+    <p>Все четыре темы в одном чате: движения, цвета, цифры и чувства. Каждый раз вопросы немного другие!</p>
+    <div class="chat" id="chatBig"></div><div class="replies" id="repBig"></div>
+    <div class="row" style="margin-top:12px"><button class="btn sun" id="startBig">▶ Начать разговор</button></div>
+  </div>
+  <div class="card">
+    <h2>🧩 Собери фразу</h2>
+    <p>Нажимай на слова по порядку. Ошибся? Нажми на слово в строке, и оно вернется.</p>
+    <div class="center muted" id="buildRu" style="font-size:20px;margin-bottom:8px"></div>
+    <div class="slots" id="slots"></div>
+    <div class="row" id="pool" style="margin:12px 0"></div>
+    <div class="row">
+      <button class="btn grass" id="buildCheck">✔ Проверить</button>
+      <button class="btn ghost" id="buildReset">↺ Сбросить</button>
+      <button class="btn" id="buildNext">Следующая ➜</button>
+      <b id="buildInfo"></b>
+    </div>
+  </div>
+  <div class="card">
+    <h3>🎭 Ролевые игры</h3>
+    <p><b>1. «Капитан Бит».</b> Учитель играет Бита-капитана и командует: «Bit says, jump! Stand up! How are you?» Ученик выполняет и отвечает. Потом меняемся: ученик командует учителем и задает вопросы. Учитель иногда нарочно ошибается, пусть ученик поймает!</p>
+    <p><b>2. «Волшебная коробка».</b> Учитель прячет в коробку несколько предметов. Ученик достает по одному, а Бит спрашивает: «What color is it? How many?». Ученик отвечает: «It's red. Three!»</p>
+  </div>
+  <button class="btn next">Битва ➜</button>
+</section>
+
+<!-- ============ 6. BEAT THE CLOCK ============ -->
+<section class="tab">
+  <div class="card">
+    <h2>⏱ Битва на время: 60 секунд</h2>
+    <p>Движения, цвета, цифры и эмоции вперемешку. Сколько правильных ответов успеешь дать за минуту?</p>
+    <div class="timer"><div id="clockBar"></div></div>
+    <div class="row" style="justify-content:space-between"><b id="clockTime">60</b><b>Очки: <span id="clockScore">0</span></b><b>Рекорд: <span id="clockBest">0</span></b></div>
+    <div class="qbig" id="clockQ" style="font-size:44px">Готов?</div>
+    <div class="opts" id="clockOpts"></div>
+    <div class="row" style="justify-content:center;margin-top:12px"><button class="btn sun" id="clockStart">▶ Старт!</button><button class="btn" id="clockRep">🔊 Еще раз</button></div>
+    <div class="teacher">Можно сыграть дважды: ученик против учителя. Учитель отвечает медленнее и «случайно» ошибается.</div>
+  </div>
+  <div class="card center">
+    <div class="mascot" id="bit2" style="display:inline-block"></div>
+    <p style="font-size:22px">Твой уровень: <b>Level <span class="lvlN2">1</span></b>, звезд: <b>⭐ <span class="starCount">0</span></b>, батареек: <b>🔋 <span class="battN2">0</span>/4</b></p>
+    <button class="btn sun" id="byeBtn">🤖 Goodbye, Bit!</button>
+  </div>
+  <button class="btn next">Домашка ➜</button>
+</section>
+
+<!-- ============ 7. HOMEWORK ============ -->
+<section class="tab">
+  <div class="card">
+    <h2>🏠 Миссии до следующего урока</h2>
+    <div id="hw"></div>
+  </div>
+  <div class="card testsheet" id="miniTest">
+    <h2>Мини-тест: Level 2</h2>
+    <p>Имя: <span class="line"></span> &nbsp; Дата: <span class="line" style="min-width:120px"></span></p>
+    <h3>1. Соедини слово и картинку (5 баллов)</h3>
+    <table>
+      <tr><td>1. Jump</td><td style="width:60px"></td><td style="font-size:26px">а) 😴</td></tr>
+      <tr><td>2. Clap</td><td></td><td style="font-size:26px">б) 🏃</td></tr>
+      <tr><td>3. Sad</td><td></td><td style="font-size:26px">в) 😢</td></tr>
+      <tr><td>4. Tired</td><td></td><td style="font-size:26px">г) 🦘</td></tr>
+      <tr><td>5. Run</td><td></td><td style="font-size:26px">д) 👏</td></tr>
+    </table>
+    <h3>2. Раскрась кружки нужным цветом (4 балла)</h3>
+    <p style="font:800 22px Comfortaa">red <span class="box" style="border-radius:50%"></span> &nbsp; blue <span class="box" style="border-radius:50%"></span> &nbsp; green <span class="box" style="border-radius:50%"></span> &nbsp; yellow <span class="box" style="border-radius:50%"></span></p>
+    <h3>3. Напиши цифрами (4 балла)</h3>
+    <p style="font:800 22px Comfortaa">three <span class="box"></span> &nbsp; seven <span class="box"></span> &nbsp; ten <span class="box"></span> &nbsp; five <span class="box"></span></p>
+    <h3>4. Ответь по-английски (2 балла)</h3>
+    <p style="font-size:20px">How are you? I'm <span class="line"></span>.</p>
+    <p style="font-size:20px">Can you jump? Yes, I <span class="line" style="min-width:120px"></span>!</p>
+    <p style="margin-top:18px"><b>Итого: ______ из 15</b> &nbsp;&nbsp; Подпись родителя: <span class="line"></span></p>
+  </div>
+  <div class="row noprint"><button class="btn sun" onclick="printBlock('miniTest')">🖨 Распечатать мини-тест</button></div>
+  <div class="card" id="parentCard">
+    <h2>Карточка для родителей</h2>
+    <p>Сегодня мы учили движения, цвета, цифры до 10 и слова про чувства. Английский знать не нужно: в скобках написано, как читать.</p>
+    <table class="words">
+      <tr><th>Фраза</th><th>Как читать</th><th>Что значит</th></tr>
+      <tr><td>Stand up! / Sit down!</td><td>стэнд ап / сит даун</td><td>Встань! / Сядь!</td></tr>
+      <tr><td>Clap, jump, run, walk, dance, stop</td><td>клэп, джамп, ран, уок, данс, стоп</td><td>хлопай, прыгай, беги, иди, танцуй, стоп</td></tr>
+      <tr><td>Can you jump? Yes, I can!</td><td>кэн ю джамп? ес ай кэн</td><td>Ты умеешь прыгать? Да, умею!</td></tr>
+      <tr><td>red, blue, yellow, green, orange</td><td>ред, блу, йелоу, грин, оринж</td><td>красный, синий, желтый, зеленый, оранжевый</td></tr>
+      <tr><td>purple, pink, brown, black, white</td><td>пэпл, пинк, браун, блэк, уайт</td><td>фиолетовый, розовый, коричневый, черный, белый</td></tr>
+      <tr><td>What color is it? It's red.</td><td>уот калэ из ит? итс ред</td><td>Какого это цвета? Это красный.</td></tr>
+      <tr><td>one, two, three, four, five</td><td>уан, ту, сри, фо, файв</td><td>1, 2, 3, 4, 5</td></tr>
+      <tr><td>six, seven, eight, nine, ten</td><td>сикс, сэвн, эйт, найн, тэн</td><td>6, 7, 8, 9, 10</td></tr>
+      <tr><td>How many?</td><td>хау мэни</td><td>Сколько?</td></tr>
+      <tr><td>I'm happy / sad / angry</td><td>айм хэпи / сэд / энгри</td><td>Я радуюсь / грущу / злюсь</td></tr>
+      <tr><td>I'm scared / tired / hungry</td><td>айм скэад / тайэд / хангри</td><td>Я боюсь / устал / голоден</td></tr>
+    </table>
+    <h3>Как проверить за 3 минуты</h3>
+    <ol>
+      <li>Скажите по-английски «Jump!», «Clap!», «Sit down!». Ребенок показывает движение.</li>
+      <li>Покажите красный предмет и спросите: «Уот калэ из ит?» Ответ: «Итс ред».</li>
+      <li>Попросите посчитать до десяти, а потом обратно: ten, nine, eight... blast off!</li>
+      <li>Спросите: «Хау а ю?» Ребенок отвечает: «Айм хэпи» или «Айм тайэд».</li>
+    </ol>
+    <p>Хвалите за каждую попытку. Ошибки в произношении нормальны, мы их поправим на занятиях.</p>
+  </div>
+  <div class="row noprint"><button class="btn sun" onclick="printBlock('parentCard')">🖨 Распечатать карточку</button></div>
+  <button class="btn next">Учителю ➜</button>
+</section>
+
+<!-- ============ 8. TEACHER ============ -->
+<section class="tab">
+  <div class="card">
+    <h2>📋 Итоги урока</h2>
+    <div id="summary"></div>
+    <h3>Какие слова ученик знает уверенно?</h3>
+    <p class="small muted">Нажми на слово, когда ученик назвал его сам, без подсказки.</p>
+    <div id="tracker"></div>
+    <p><textarea class="field" id="notes" placeholder="Что получилось, что было трудно, какие игры понравились..."></textarea></p>
+    <button class="btn" id="copyNotes">📋 Скопировать итоги</button>
+  </div>
+  <div class="card">
+    <h3>🎬 Если хочется настоящих видео</h3>
+    <p>Песенки в этом файле простые и звучат синтезатором. Для живых версий можно искать на YouTube по запросам: «colors song for kids», «numbers song 1 to 10 for kids», «feelings and emotions song for kids», «action verbs song for kids». Конкретные ролики я не называю, чтобы не указать несуществующий: выбери версию с четким произношением и медленным темпом.</p>
+  </div>
+</section>
+</main>
+
+<script>
+window.LESSON_KEY = 'bit-lesson-2';
+const $ = (s, r = document) => r.querySelector(s);
+const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const KEY = (window.LESSON_KEY || 'lesson') + ':';
+const store = {
+  get(k, d) { try { const v = localStorage.getItem(KEY + k); return v === null ? d : JSON.parse(v); } catch (e) { return d; } },
+  set(k, v) { try { localStorage.setItem(KEY + k, JSON.stringify(v)); } catch (e) {} }
+};
+function shuffle(a) { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; }
+function pick(a) { return a[Math.floor(Math.random() * a.length)]; }
+function esc(s) { return String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c])); }
+function animate(el, cls) { if (!el) return; el.classList.remove(cls); void el.offsetWidth; el.classList.add(cls); }
+
+// ---------- Speech ----------
+const Speech = {
+  ok: 'speechSynthesis' in window && 'SpeechSynthesisUtterance' in window,
+  voices: [], voice: null, rate: 0.85,
+  prefs: [/Sonia/i, /Libby/i, /Isabella/i, /George/i, /Ryan/i, /Maisie/i, /Thomas/i, /Google UK English Female/i, /Google UK English Male/i, /Serena/i, /Daniel/i, /Kate/i, /Arthur/i, /Hazel/i],
+  init() {
+    const sel = $('#voiceSel'), rate = $('#rateSel');
+    if (!this.ok) { if (sel) { sel.innerHTML = '<option>Озвучка в этом браузере не работает</option>'; sel.disabled = true; } return; }
+    const load = () => {
+      let en = speechSynthesis.getVoices().filter(v => /^en/i.test(v.lang));
+      if (!en.length) return;
+      const score = v => { const i = this.prefs.findIndex(r => r.test(v.name)); let s = i === -1 ? 100 : i; if (!/GB/i.test(v.lang)) s += 50; if (/natural|online|neural/i.test(v.name)) s -= 0.5; return s; };
+      en.sort((a, b) => score(a) - score(b));
+      this.voices = en;
+      const saved = store.get('voiceName', null);
+      this.voice = en.find(v => v.name === saved) || en[0];
+      if (sel) { sel.innerHTML = en.map((v, i) => `<option value="${i}">${esc(v.name)} (${v.lang})</option>`).join(''); sel.value = en.indexOf(this.voice); }
+    };
+    load();
+    try { speechSynthesis.onvoiceschanged = load; } catch (e) {}
+    if (sel) sel.onchange = () => { this.voice = this.voices[+sel.value]; store.set('voiceName', this.voice.name); this.say('Hello! Nice to meet you!'); };
+    if (rate) { rate.value = String(store.get('rate', 0.85)); this.rate = +rate.value; rate.onchange = () => { this.rate = +rate.value; store.set('rate', this.rate); this.say('Hello!'); }; }
+  },
+  say(text, opt = {}) {
+    if (!this.ok || !text) return;
+    try {
+      speechSynthesis.cancel();
+      const u = new SpeechSynthesisUtterance(text);
+      if (this.voice) { u.voice = this.voice; u.lang = this.voice.lang; } else u.lang = 'en-GB';
+      u.rate = Math.min(2, (opt.rate || 1) * this.rate);
+      u.pitch = opt.pitch || 1;
+      if (opt.onend) u.onend = opt.onend;
+      setTimeout(() => { try { speechSynthesis.speak(u); } catch (e) {} }, 60);
+    } catch (e) {}
+  },
+  stop() { try { if (this.ok) speechSynthesis.cancel(); } catch (e) {} }
+};
+function say(t, o) { Speech.say(t, o); }
+
+// ---------- Sounds ----------
+const Sfx = {
+  ctx: null, live: [],
+  get() {
+    if (!this.ctx) { try { this.ctx = new (window.AudioContext || window.webkitAudioContext)(); } catch (e) { return null; } }
+    if (this.ctx.state === 'suspended') { try { this.ctx.resume(); } catch (e) {} }
+    return this.ctx;
+  },
+  tone(f, t0, dur, type = 'triangle', vol = 0.2) {
+    const c = this.get(); if (!c) return null;
+    const o = c.createOscillator(), g = c.createGain();
+    o.type = type; o.frequency.value = f;
+    g.gain.setValueAtTime(0.0001, t0);
+    g.gain.exponentialRampToValueAtTime(vol, t0 + 0.02);
+    g.gain.exponentialRampToValueAtTime(vol * 0.55, t0 + Math.max(0.05, dur * 0.7));
+    g.gain.exponentialRampToValueAtTime(0.0001, t0 + dur);
+    o.connect(g); g.connect(c.destination);
+    o.start(t0); o.stop(t0 + dur + 0.05);
+    this.live.push(o); o.onended = () => { this.live = this.live.filter(x => x !== o); };
+    return o;
+  },
+  stopAll() { this.live.forEach(o => { try { o.stop(); } catch (e) {} }); this.live = []; },
+  ding() { const c = this.get(); if (!c) return; const t = c.currentTime; this.tone(784, t, .15, 'triangle', .2); this.tone(1047, t + .1, .35, 'triangle', .2); },
+  oops() { const c = this.get(); if (!c) return; const t = c.currentTime; this.tone(330, t, .18, 'sine', .15); this.tone(247, t + .16, .28, 'sine', .15); },
+  pop() {
+    const c = this.get(); if (!c) return; const t = c.currentTime;
+    const o = c.createOscillator(), g = c.createGain();
+    o.type = 'sine'; o.frequency.setValueAtTime(900, t); o.frequency.exponentialRampToValueAtTime(140, t + .12);
+    g.gain.setValueAtTime(.35, t); g.gain.exponentialRampToValueAtTime(.0001, t + .15);
+    o.connect(g); g.connect(c.destination); o.start(t); o.stop(t + .2);
+  },
+  fanfare() { const c = this.get(); if (!c) return; const t = c.currentTime; [523, 659, 784, 1047].forEach((f, i) => this.tone(f, t + i * .13, i === 3 ? .6 : .2, 'triangle', .2)); }
+};
+
+// ---------- Stars / celebration ----------
+const Stars = {
+  n: 0,
+  init() { this.n = store.get('stars', 0); this.show(); },
+  add(k = 1) { this.n += k; store.set('stars', this.n); this.show(true); if (window.onStars) window.onStars(this.n); },
+  reset() { this.n = 0; store.set('stars', 0); this.show(); if (window.onStars) window.onStars(this.n); },
+  show(b) { $$('.starCount').forEach(el => { el.textContent = this.n; if (b) animate(el.parentElement, 'bounce'); }); }
+};
+function confetti(list = ['⭐', '🎉', '✨', '🌟'], n = 18) {
+  for (let i = 0; i < n; i++) {
+    const s = document.createElement('span'); s.className = 'confetti'; s.textContent = pick(list);
+    s.style.left = Math.random() * 100 + 'vw'; s.style.animationDuration = (1.4 + Math.random() * 1.2) + 's'; s.style.animationDelay = (Math.random() * .3) + 's';
+    document.body.appendChild(s); setTimeout(() => s.remove(), 3000);
+  }
+}
+let toastTimer;
+function toast(msg) {
+  let t = $('#toast'); if (!t) { t = document.createElement('div'); t.id = 'toast'; t.className = 'toast'; document.body.appendChild(t); }
+  t.textContent = msg; t.classList.add('show'); clearTimeout(toastTimer); toastTimer = setTimeout(() => t.classList.remove('show'), 1300);
+}
+function win(msg = 'Super!', stars = 1) { Sfx.ding(); if (stars) Stars.add(stars); toast(msg); confetti(undefined, 10); }
+function bigWin(msg = 'Great job!') { Sfx.fanfare(); toast(msg); confetti(undefined, 30); say(msg); }
+
+// ---------- Karaoke (melody + highlight) ----------
+const NOTE = { C: 0, D: 2, E: 4, F: 5, G: 7, A: 9, B: 11 };
+function freq(n) { const m = n.match(/^([A-G])(#?)(\d)$/); if (!m) return 440; const midi = 12 * (+m[3] + 1) + NOTE[m[1]] + (m[2] ? 1 : 0); return 440 * Math.pow(2, (midi - 69) / 12); }
+function parseLine(str) { return str.trim().split(/\s+/).map(tok => { const p = tok.split(':'); return { w: p[0].replace(/_/g, ' '), n: p[1], d: +p[2] }; }); }
+function lineText(ln) { return ln.map(t => t.w.endsWith('~') ? t.w.slice(0, -1) : t.w + ' ').join('').trim(); }
+const Karaokes = [];
+function makeKaraoke(root, opts) {
+  const k = { timers: [], lines: [], spans: [] };
+  root.classList.add('karaoke');
+  root.innerHTML = `
+    <div class="row k-ctrl">
+      <button class="btn sun k-play">▶ Мелодия</button>
+      <button class="btn ghost k-stop">■ Стоп</button>
+      <button class="btn k-read">🔊 Прочитать слова</button>
+      <label class="small">Темп <select class="k-tempo"><option value="${opts.slow || 70}">медленно</option><option value="${opts.bpm || 100}">обычно</option></select></label>
+    </div>
+    <div class="k-lines"></div>
+    <p class="small muted">Нажми на строчку, и голос ее прочитает. Мелодия играет, а петь будем мы сами.</p>`;
+  const box = $('.k-lines', root);
+  k.render = (lines) => {
+    k.stop(); box.innerHTML = ''; k.spans = []; k.lines = lines.map(parseLine);
+    k.lines.forEach((ln) => {
+      const div = document.createElement('div'); div.className = 'k-line';
+      ln.forEach(t => {
+        const joined = t.w.endsWith('~'); const s = document.createElement('span'); s.className = 'syl';
+        s.textContent = joined ? t.w.slice(0, -1) : t.w; div.appendChild(s);
+        if (!joined) div.appendChild(document.createTextNode(' '));
+        k.spans.push({ s, t });
+      });
+      div.onclick = () => say(lineText(ln));
+      box.appendChild(div);
+    });
+  };
+  k.stop = () => { k.timers.forEach(clearTimeout); k.timers = []; Sfx.stopAll(); k.spans.forEach(x => x.s.classList.remove('on', 'done')); root.classList.remove('playing'); };
+  k.play = () => {
+    k.stop(); Speech.stop();
+    const c = Sfx.get(); if (!c) { toast('Звук не работает'); return; }
+    root.classList.add('playing');
+    const beat = 60 / +$('.k-tempo', root).value; let t = c.currentTime + 0.25;
+    for (let i = 0; i < 2; i++) { Sfx.tone(1400, t, .06, 'square', .04); t += beat; }
+    let off = 0; const start = t;
+    k.spans.forEach((sp, i) => {
+      const d = sp.t.d * beat; Sfx.tone(freq(sp.t.n), start + off, Math.max(.18, d * .92), 'triangle', .2);
+      const ms = (start + off - c.currentTime) * 1000;
+      k.timers.push(setTimeout(() => {
+        k.spans.forEach((x, j) => { x.s.classList.toggle('on', j === i); if (j < i) x.s.classList.add('done'); });
+        if (opts.onSyl) opts.onSyl(sp.t, i);
+      }, ms));
+      off += d;
+    });
+    k.timers.push(setTimeout(() => { k.spans.forEach(x => x.s.classList.remove('on', 'done')); root.classList.remove('playing'); if (opts.onEnd) opts.onEnd(); }, (start + off - c.currentTime) * 1000 + 400));
+  };
+  $('.k-play', root).onclick = k.play;
+  $('.k-stop', root).onclick = () => { k.stop(); Speech.stop(); };
+  $('.k-read', root).onclick = () => { k.stop(); say(k.lines.map(lineText).join('. '), { rate: .9 }); };
+  k.render(opts.lines);
+  Karaokes.push(k);
+  return k;
+}
+
+// ---------- Tabs ----------
+function initTabs() {
+  const btns = $$('.tabbtn'), tabs = $$('.tab');
+  const show = (i) => {
+    tabs.forEach((t, j) => t.classList.toggle('active', j === i));
+    btns.forEach((b, j) => b.classList.toggle('active', j === i));
+    Karaokes.forEach(k => k.stop()); Speech.stop();
+    store.set('tab', i); window.scrollTo({ top: 0, behavior: 'smooth' });
+    if (btns[i]) btns[i].scrollIntoView({ block: 'nearest', inline: 'center' });
+  };
+  btns.forEach((b, i) => b.onclick = () => show(i));
+  $$('.next').forEach(b => b.onclick = () => { const cur = tabs.findIndex(t => t.classList.contains('active')); show(Math.min(cur + 1, tabs.length - 1)); });
+  show(Math.min(store.get('tab', 0), tabs.length - 1));
+  window.showTab = show;
+}
+
+// ---------- Print one block ----------
+function printBlock(id) {
+  const el = document.getElementById(id); if (!el) return;
+  document.body.classList.add('printing'); el.classList.add('print-target');
+  const done = () => { document.body.classList.remove('printing'); el.classList.remove('print-target'); window.removeEventListener('afterprint', done); };
+  window.addEventListener('afterprint', done);
+  window.print(); setTimeout(done, 1500);
+}
+
+// ---------- Copy text ----------
+function copyText(txt, btn) {
+  const ok = () => { if (btn) { const o = btn.textContent; btn.textContent = 'Скопировано ✔'; setTimeout(() => btn.textContent = o, 1500); } };
+  try { navigator.clipboard.writeText(txt).then(ok, () => fallback()); } catch (e) { fallback(); }
+  function fallback() { const ta = document.createElement('textarea'); ta.value = txt; document.body.appendChild(ta); ta.select(); try { document.execCommand('copy'); ok(); } catch (e) {} ta.remove(); }
+}
+
+function coreInit() {
+  Speech.init(); Stars.init(); initTabs();
+  const rs = $('#resetStars'); if (rs) rs.onclick = () => Stars.reset();
+  document.addEventListener('pointerdown', () => Sfx.get(), { once: true });
+}
+
+
+const BIT = `<svg class="bit" viewBox="0 0 200 224" aria-label="Робот Бит">
+ <line x1="100" y1="40" x2="100" y2="14" stroke="#2E5E8C" stroke-width="5"/>
+ <circle class="ant" cx="100" cy="12" r="9" fill="#FF7F6B"/>
+ <rect x="22" y="70" width="16" height="36" rx="7" fill="#2E5E8C"/><rect x="162" y="70" width="16" height="36" rx="7" fill="#2E5E8C"/>
+ <rect x="36" y="38" width="128" height="96" rx="24" fill="#8FD3F4" stroke="#2E5E8C" stroke-width="5"/>
+ <rect x="52" y="54" width="96" height="64" rx="15" fill="#1F3A5F"/>
+ <ellipse class="eye" cx="80" cy="80" rx="9" ry="11" fill="#7CF5C8"/><ellipse class="eye" cx="120" cy="80" rx="9" ry="11" fill="#7CF5C8"/>
+ <path d="M82 100 q18 14 36 0" stroke="#7CF5C8" stroke-width="5" fill="none" stroke-linecap="round"/>
+ <rect x="86" y="134" width="28" height="10" fill="#2E5E8C"/>
+ <rect x="52" y="142" width="96" height="66" rx="18" fill="#FFD25A" stroke="#2E5E8C" stroke-width="5"/>
+ <circle cx="80" cy="168" r="8" fill="#FF7F6B"/><circle cx="100" cy="168" r="8" fill="#7BC67B"/><circle cx="120" cy="168" r="8" fill="#4A90E2"/>
+ <rect x="74" y="185" width="52" height="8" rx="4" fill="#2E5E8C" opacity=".4"/>
+ <rect x="28" y="150" width="24" height="12" rx="6" fill="#2E5E8C"/><rect x="148" y="150" width="24" height="12" rx="6" fill="#2E5E8C"/>
+</svg>`;
+
+// ================= LESSON 2 =================
+const L1 = (k, d) => { try { const v = localStorage.getItem('bit-lesson-1:' + k); return v === null ? d : JSON.parse(v); } catch (e) { return d; } };
+const P1 = L1('player', {}) || {};
+const AGEW = ['seven', 'eight', 'nine', 'ten'];
+const NW = ['', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten'];
+const cap = s => s.charAt(0).toUpperCase() + s.slice(1);
+const SW = hex => `<span class="sw" style="background:${hex}"></span>`;
+let kidNameVal = store.get('kidName', (P1.name || '').trim());
+const kid = () => (kidNameVal.trim() || 'friend');
+const ageWord = () => (typeof P1.age === 'number' && AGEW[P1.age]) || 'eight';
+$('#kidName').value = kidNameVal;
+$('#kidName').oninput = () => { kidNameVal = $('#kidName').value; store.set('kidName', kidNameVal); renderSummary(); };
+// carry stars over from lesson 1
+if (store.get('stars', null) === null) store.set('stars', +L1('stars', 0) || 0);
+
+// ===== Bit =====
+const bitSvg = c => BIT.replace('width="96" height="66" rx="18" fill="#FFD25A"', 'width="96" height="66" rx="18" fill="' + c + '"');
+$('#bit1').innerHTML = BIT; $('#bit2').innerHTML = BIT;
+function bitSay(text, id = '#bit1') { animate($(id + ' svg'), 'talk'); say(text, { pitch: .8 }); if (id === '#bit1') $('#bitSay').textContent = text; }
+$('#bit1').onclick = () => bitSay(pick(['Hello again!', `Hello, ${kid()}!`, 'Beep beep! Let\'s play!']));
+$('#bitHello').onclick = () => bitSay('Hello again!');
+const teacher = () => ($('#teacherName').value.trim() || 'Maria');
+$('#teacherName').value = store.get('teacher', 'Maria');
+$('#teacherName').oninput = () => { store.set('teacher', $('#teacherName').value); $$('.tName').forEach(e => e.textContent = teacher()); };
+$$('.tName').forEach(e => e.textContent = teacher());
+$('#tHello').onclick = () => say(`Hello! I'm ${teacher()}.`);
+$$('.bitrow').forEach(row => {
+  const m = $('.bitm', row), b = $('.bsay', row); m.innerHTML = BIT;
+  const lines = m.dataset.say.split('|');
+  m.onclick = () => { const t = pick(lines); animate($('svg', m), 'talk'); say(t, { pitch: .8 }); b.textContent = t; };
+});
+
+// ===== Data =====
+const MOVES = [
+  ['stand', 'Stand up', 'стэнд ап', 'встань', '🧍', 'Stand up!'], ['sit', 'Sit down', 'сит даун', 'сядь', '🪑', 'Sit down!'],
+  ['clap', 'Clap', 'клэп', 'хлопай', '👏', 'Clap!'], ['jump', 'Jump', 'джамп', 'прыгай', '🦘', 'Jump!'],
+  ['run', 'Run', 'ран', 'беги', '🏃', 'Run!'], ['walk', 'Walk', 'уок', 'иди, ходи', '🚶', 'Walk!'],
+  ['dance', 'Dance', 'данс', 'танцуй', '💃', 'Dance!'], ['stop', 'Stop', 'стоп', 'стоп, замри', '✋', 'Stop!']
+].map(([k, en, tr, ru, em, say]) => ({ k, en, tr, ru, em, say }));
+const COLORS = [
+  ['red', 'ред', 'красный', '#E53935'], ['blue', 'блу', 'синий, голубой', '#1E88E5'], ['yellow', 'йелоу', 'желтый', '#FDD835'],
+  ['green', 'грин', 'зеленый', '#43A047'], ['orange', 'оринж', 'оранжевый', '#FB8C00'], ['purple', 'пэпл', 'фиолетовый', '#8E24AA'],
+  ['pink', 'пинк', 'розовый', '#EC407A'], ['brown', 'браун', 'коричневый', '#795548'], ['black', 'блэк', 'черный', '#212121'], ['white', 'уайт', 'белый', '#FFFFFF']
+].map(([en, tr, ru, hex]) => ({ k: en, en, tr, ru, hex }));
+const OBJ = [['🍎', 'apple', 'red'], ['🍌', 'banana', 'yellow'], ['🐸', 'frog', 'green'], ['🍊', 'orange', 'orange'], ['🍇', 'grapes', 'purple'],
+  ['🐷', 'pig', 'pink'], ['🥛', 'milk', 'white'], ['🐻', 'bear', 'brown'], ['🎩', 'hat', 'black'], ['🐳', 'whale', 'blue']];
+const NUMS = [['one', 'уан', 'один'], ['two', 'ту', 'два'], ['three', 'сри', 'три'], ['four', 'фо', 'четыре'], ['five', 'файв', 'пять'],
+  ['six', 'сикс', 'шесть'], ['seven', 'сэвн', 'семь'], ['eight', 'эйт', 'восемь'], ['nine', 'найн', 'девять'], ['ten', 'тэн', 'десять']]
+  .map(([en, tr, ru], i) => ({ k: en, en, tr, ru, n: i + 1 }));
+const EMOS = [
+  ['happy', 'хэпи', 'радостный', '😊'], ['sad', 'сэд', 'грустный', '😢'], ['angry', 'энгри', 'злой', '😠'], ['scared', 'скэад', 'испуганный', '😨'],
+  ['tired', 'тайэд', 'уставший', '😴'], ['hungry', 'хангри', 'голодный', '🤤'], ['surprised', 'сэпрайзд', 'удивленный', '😲'], ['fine', 'файн', 'нормально, хорошо', '🙂']
+].map(([en, tr, ru, em]) => ({ k: en, en, tr, ru, em }));
+const EMOF = EMOS.filter(e => e.k !== 'fine');
+
+// ===== Modules (batteries) =====
+const MODS = [['move', '🏃', 'Движение'], ['color', '🎨', 'Цвет'], ['num', '🔢', 'Счет'], ['emo', '😊', 'Чувства']];
+const charged = new Set(store.get('charged', []));
+function renderMods() {
+  $('#mods').innerHTML = MODS.map(([k, e, n]) => `<div class="mod ${charged.has(k) ? 'full' : ''}"><div class="em">${e}</div><b>${n}</b><div>${charged.has(k) ? '🔋 заряжен' : '🪫 пусто'}</div></div>`).join('');
+  $('#battN').textContent = charged.size; $$('.battN2').forEach(e => e.textContent = charged.size);
+}
+function charge(k) {
+  if (charged.has(k)) return; charged.add(k); store.set('charged', [...charged]); renderMods(); renderSummary();
+  if (charged.size === MODS.length) setTimeout(() => bigWin('Bit is full!'), 1200); else setTimeout(() => toast('🔋 +1'), 1200);
+}
+
+// ===== Tiles + songs =====
+function makeTiles(el, items, id, vis) {
+  el.className = 'grid';
+  el.innerHTML = items.map((x, i) => `<div class="tile" data-k="${x.k}" data-i="${i}">${vis(x)}<div class="tw">${cap(x.en)}</div><div class="tr">[${x.tr}]</div><div class="small">${x.ru}</div></div>`).join('');
+  const seen = new Set(store.get('seen:' + id, []));
+  $$('.tile', el).forEach(t => t.onclick = () => {
+    const x = items[+t.dataset.i]; say(x.say || x.en); animate(t, 'bounce');
+    seen.add(x.k); store.set('seen:' + id, [...seen]);
+    if (seen.size === items.length && !store.get('seenAll:' + id, false)) { store.set('seenAll:' + id, true); win('Cool!', 2); }
+  });
+}
+const hl = (el, k) => $$('.tile', el).forEach(t => t.classList.toggle('on', !!k && t.dataset.k === k));
+function song(root, grid, lines, map, tempo) {
+  makeKaraoke($(root), {
+    bpm: tempo[0], slow: tempo[1], lines,
+    onSyl: (t) => hl($(grid), map[t.w.replace(/[^A-Za-z]/g, '').toLowerCase()]),
+    onEnd: () => { hl($(grid), null); win('Super!', 2); }
+  });
+}
+function makeDeck(o) {
+  let cur = null;
+  $(o.next).onclick = () => { cur = o.gen(); $(o.card).innerHTML = cur.html; say(cur.speak, { rate: .9 }); animate($(o.card), 'bounce'); };
+  $(o.rep).onclick = () => { if (cur) say(cur.speak, { rate: .9 }); };
+  $(o.star).onclick = () => { if (cur) win('Super!', 1); };
+}
+
+// ===== Quiz engine =====
+function makeQuiz(o) {
+  let st = { r: 0, score: 0, cur: null, on: false, miss: false };
+  const ask = () => {
+    if (st.r >= o.rounds) { st.on = false; $(o.info).textContent = `Готово! ${st.score} из ${o.rounds}`; $(o.opts).innerHTML = ''; bigWin(st.score >= o.rounds - 1 ? 'Excellent!' : 'Well done!'); $(o.start).textContent = '▶ Еще раз'; if (o.done) o.done(st.score); return; }
+    st.cur = o.next(); st.miss = false; st.on = true;
+    if (st.cur.show) st.cur.show();
+    $(o.opts).innerHTML = st.cur.options.map((x, i) => `<div class="opt ${x.cls || ''}" data-i="${i}">${x.label}</div>`).join('');
+    $$('.opt', $(o.opts)).forEach(el => el.onclick = () => {
+      if (!st.on) return; const x = st.cur.options[+el.dataset.i];
+      if (x.ok) {
+        st.on = false; el.classList.add('right'); st.r++; if (!st.miss) { st.score++; Stars.add(1); }
+        Sfx.ding(); if (st.cur.after) st.cur.after(); $(o.info).textContent = `${st.r} из ${o.rounds}`;
+        setTimeout(ask, 1500);
+      } else { st.miss = true; animate(el, 'shake'); Sfx.oops(); }
+    });
+    if (st.cur.speak) setTimeout(() => say(st.cur.speak, { rate: .9 }), 250);
+  };
+  $(o.start).onclick = () => { st = { r: 0, score: 0, cur: null, on: false, miss: false }; $(o.start).textContent = '▶ Заново'; $(o.info).textContent = `0 из ${o.rounds}`; ask(); };
+  if (o.rep) $(o.rep).onclick = () => { if (st.cur && st.cur.speak) say(st.cur.speak, { rate: .9 }); };
+}
+
+// ===== Chat engine =====
+function makeChat(o) {
+  let i = 0, steps = [], miss = false;
+  const add = (t, who, pic) => {
+    const d = document.createElement('div'); d.className = 'msg ' + who;
+    d.innerHTML = (who === 'bot' ? '🤖 ' : '') + (pic ? `<span class="mpic">${pic}</span> ` : '') + esc(t);
+    $(o.box).appendChild(d); $(o.box).scrollTop = 1e6;
+  };
+  const step = () => {
+    const s = steps[i];
+    if (!s) { $(o.replies).innerHTML = ''; bigWin('Great chat!'); if (o.done) o.done(); return; }
+    miss = false; add(s.bot, 'bot', s.pic); say(s.speak || s.bot, { pitch: .8 });
+    const opts = shuffle(s.opts);
+    $(o.replies).innerHTML = opts.map(x => `<button class="btn ${s.big ? 'bigopt' : ''}">${esc(x.t)}</button>`).join('');
+    $$('.btn', $(o.replies)).forEach((b, k) => b.onclick = () => {
+      const x = opts[k];
+      if (x.ok) {
+        add(x.t, 'me'); say(x.say || x.t); if (!miss) Stars.add(1); Sfx.ding(); i++; $(o.replies).innerHTML = '';
+        if (x.re) setTimeout(() => { add(x.re, 'bot'); say(x.re, { pitch: .8 }); }, 1500);
+        setTimeout(step, x.re ? 3400 : 1900);
+      } else { miss = true; animate(b, 'shake'); Sfx.oops(); add('🤔 Hmm? Beep?', 'bot'); }
+    });
+  };
+  $(o.start).onclick = () => { $(o.box).innerHTML = ''; i = 0; steps = o.steps(); $(o.start).textContent = '↺ Начать заново'; step(); };
+}
+
+// ===== Memory engine =====
+function makeMemory(root, getPairs) {
+  root.innerHTML = `<div class="grid sm mem-grid"></div><div class="row" style="margin-top:12px"><button class="btn sun mstart">▶ Новая игра</button><b class="minfo"></b></div>`;
+  const box = $('.mem-grid', root), info = $('.minfo', root);
+  let open = [], lock = false, matched = 0, n = 0;
+  const start = () => {
+    const pairs = getPairs(); n = pairs.length; matched = 0; open = []; lock = false;
+    const cards = shuffle(pairs.flatMap(p => [{ id: p.id, h: p.a, say: p.say }, { id: p.id, h: p.b, say: p.say }]));
+    box.innerHTML = cards.map((c, i) => `<div class="flip" data-i="${i}"><div class="in"><div class="f">❔</div><div class="b">${c.h}</div></div></div>`).join('');
+    info.textContent = `0 из ${n}`;
+    $$('.flip', box).forEach(f => f.onclick = () => {
+      if (lock || f.classList.contains('on')) return;
+      f.classList.add('on'); const c = cards[+f.dataset.i]; say(c.say); open.push({ f, c });
+      if (open.length === 2) {
+        const [x, y] = open;
+        if (x.c.id === y.c.id) { matched++; open = []; Sfx.ding(); info.textContent = `${matched} из ${n}`; if (matched === n) { Stars.add(2); bigWin('Memory master!'); } }
+        else { lock = true; Sfx.oops(); setTimeout(() => { x.f.classList.remove('on'); y.f.classList.remove('on'); open = []; lock = false; }, 1200); }
+      }
+    });
+  };
+  $('.mstart', root).onclick = start; start();
+}
+
+// ===== 1. Start =====
+renderMods();
+// chat step builders (shared)
+let objBag = [];
+const nextObj = () => { if (!objBag.length) objBag = shuffle(OBJ); return objBag.pop(); };
+const sCan = (v) => ({ bot: `Can you ${v}?`, opts: [{ t: `Yes, I can! I can ${v}.`, ok: true }, { t: pick(['Goodbye!', 'My name is Bit.', 'Nice to meet you!']) }] });
+const sMove = () => { const [a, b] = shuffle(MOVES).slice(0, 2); return { bot: a.say, big: true, opts: [{ t: a.em, say: a.say, ok: true }, { t: b.em, say: b.say }] }; };
+const sColor = () => { const [em, w, c] = nextObj(); const bad = pick(COLORS.filter(x => x.k !== c)).en; return { bot: 'What color is it?', pic: em, speak: `${cap(w)}. What color is it?`, opts: [{ t: `It's ${c}.`, ok: true }, { t: `It's ${bad}.` }] }; };
+const sFav = () => ({ bot: "What's your favourite color?", opts: shuffle(COLORS).slice(0, 3).map(c => ({ t: `My favourite color is ${c.en}.`, ok: true, re: `Cool! I like ${c.en} too!` })) });
+const rnd10 = () => 1 + Math.floor(Math.random() * 10);
+const sNum = () => { const n = rnd10(); let m; do { m = rnd10(); } while (m === n); return { bot: 'How many?', pic: pick(['🍎', '⭐', '🎈', '🍪', '🚀', '🐱']).repeat(n), opts: [{ t: cap(NW[n]) + '!', ok: true }, { t: cap(NW[m]) + '!' }] }; };
+const sAge = () => ({ bot: 'How old are you?', opts: AGEW.map(a => ({ t: `I'm ${a}.`, ok: true, re: "Wow! I'm one. Beep!" })) });
+const sLucky = () => ({ bot: "What's your lucky number?", opts: shuffle(NW.slice(1)).slice(0, 3).map(w => ({ t: `My lucky number is ${w}.`, ok: true, re: `${cap(w)}! Cool! Beep beep!` })) });
+const HOW = [['happy', "Yay! I'm happy too!"], ['sad', "Oh no! Don't be sad!"], ['tired', 'Oh no! Sit down, please!'], ['hungry', 'Pizza time! Yum!'], ['fine', 'Cool!']]
+  .map(([k, re]) => ({ t: k === 'fine' ? "I'm fine, thank you!" : `I'm ${k}.`, ok: true, re }));
+const sHow = () => ({ bot: `Hello, ${kid()}! How are you?`, opts: HOW });
+const sHungry = () => ({ bot: 'Are you hungry?', opts: [{ t: 'Yes, I am!', ok: true, re: 'Me too! Pizza!' }, { t: "No, I'm not.", ok: true, re: "OK! Let's play!" }] });
+const sTired = () => ({ bot: 'Are you tired?', opts: [{ t: 'Yes, I am.', ok: true, re: 'Sit down, please.' }, { t: "No, I'm not!", ok: true, re: 'Great! Jump, jump, jump!' }] });
+const sFace = (a, b) => ({ bot: `Look! I'm ${a.en}!`, big: true, opts: [{ t: a.em, say: `${cap(a.en)}!`, ok: true }, { t: b.em, say: `${cap(b.en)}!` }] });
+
+makeChat({
+  box: '#chatW', replies: '#repW', start: '#startW',
+  steps: () => [
+    { bot: 'Hello!', opts: [{ t: 'Hello!', ok: true }, { t: 'Goodbye!' }] },
+    { bot: "What's your name?", opts: [{ t: `My name is ${kid()}.`, ok: true }, { t: "I'm fine." }] },
+    { bot: `Nice to meet you, ${kid()}!`, opts: [{ t: 'Nice to meet you, Bit!', ok: true }, { t: 'How old are you?' }] },
+    { bot: 'How old are you?', opts: [{ t: `I'm ${ageWord()}.`, ok: true }, { t: 'Hello!' }] },
+    { bot: 'How are you?', opts: [{ t: "I'm fine, thank you!", ok: true }, { t: 'My name is Bit.' }] },
+    { bot: "Today we learn moves, colors, numbers and feelings. Let's go!", opts: [{ t: "Let's go, Bit!", ok: true }, { t: 'Goodbye!' }] }
+  ]
+});
+
+// ===== 2. Moves =====
+makeTiles($('#gMv'), MOVES, 'mv', x => `<div class="em">${x.em}</div>`);
+song('#kMv', '#gMv', [
+  'Stand:G4:1 up,:A4:.5 sit:G4:.5 down,:F4:1 clap:E4:1 your:F4:1 hands!:G4:2',
+  'Jump,:D4:1 jump,:E4:1 jump!:F4:2',
+  'Run,:E4:1 run,:F4:1 run!:G4:2',
+  'Dance:G4:1 and:A4:.5 walk:G4:.5 and:F4:1 now:E4:1 we:F4:1 stop!:G4:2',
+  'Stop,:D4:1 stop,:G4:1 stop,:E4:1 stop!:C4:3'
+], { stand: 'stand', sit: 'sit', clap: 'clap', jump: 'jump', run: 'run', dance: 'dance', walk: 'walk', stop: 'stop' }, [100, 72]);
+makeQuiz({
+  opts: '#mvOpts', info: '#mvInfo', start: '#mvStart', rep: '#mvRep', rounds: 8, done: () => charge('move'),
+  next() { const set = shuffle(MOVES).slice(0, 4), t = set[0]; return { options: shuffle(set.map(x => ({ label: x.em, ok: x === t, cls: 'emo' }))), speak: t.say, after: () => toast(t.en) }; }
+});
+makeDeck({
+  card: '#bsCard', next: '#bsNext', rep: '#bsRep', star: '#bsStar',
+  gen() {
+    const m = pick(MOVES), trap = Math.random() < .3;
+    return {
+      speak: trap ? m.say : `Bit says, ${m.say.toLowerCase()}`,
+      html: `<div class="em">${m.em}</div><div class="big">${trap ? m.say : 'Bit says: ' + m.say.toLowerCase()}</div><details><summary>👀 для учителя</summary>${trap ? '🚫 Без «Bit says»: ученик замирает' : '✅ «Bit says»: ученик выполняет'}</details>`
+    };
+  }
+});
+makeChat({
+  box: '#chatMv', replies: '#repMv', start: '#startMv',
+  steps: () => [
+    { bot: `Hello, ${kid()}! Can you jump?`, opts: [{ t: 'Yes, I can! I can jump.', ok: true }, { t: 'Goodbye!' }] },
+    sCan('run'), sCan('dance'),
+    { bot: 'What can you do?', opts: ['jump', 'run', 'dance'].map(v => ({ t: `I can ${v}.`, ok: true, re: 'Wow! Me too! Beep beep!' })) },
+    sMove(), sMove(), sMove()
+  ]
+});
+
+// ===== 3. Colors =====
+makeTiles($('#gCl'), COLORS, 'cl', x => `<div class="em">${SW(x.hex)}</div>`);
+song('#kCl', '#gCl', [
+  'Red,:C4:1 blue,:D4:1 green,:E4:1 pink!:C4:1', 'Red,:C4:1 blue,:D4:1 green,:E4:1 pink!:C4:1',
+  'Black:E4:1 and:F4:1 white!:G4:2', 'Black:E4:1 and:F4:1 white!:G4:2',
+  'Or~:G4:.5 ange,:A4:.5 yel~:G4:.5 low,:F4:.5 pur~:E4:1 ple!:C4:1', 'Or~:G4:.5 ange,:A4:.5 yel~:G4:.5 low,:F4:.5 pur~:E4:1 ple!:C4:1',
+  'Brown,:C4:1 brown,:G3:1 brown!:C4:2', 'Brown,:C4:1 brown,:G3:1 brown!:C4:2'
+], { red: 'red', blue: 'blue', green: 'green', pink: 'pink', black: 'black', white: 'white', or: 'orange', yel: 'yellow', pur: 'purple', brown: 'brown' }, [100, 72]);
+$('#paintBit').innerHTML = bitSvg('#FFD25A');
+makeQuiz({
+  opts: '#clOpts', info: '#clInfo', start: '#clStart', rep: '#clRep', rounds: 8, done: () => charge('color'),
+  next() {
+    const set = shuffle(COLORS).slice(0, 4), t = set[0];
+    return {
+      options: shuffle(set.map(x => ({ label: SW(x.hex), ok: x === t }))), speak: `${cap(t.en)}, please!`,
+      after: () => { $('#paintBit').innerHTML = bitSvg(t.hex); animate($('#paintBit svg'), 'talk'); setTimeout(() => say('Thank you!', { pitch: .8 }), 500); }
+    };
+  }
+});
+makeDeck({
+  card: '#huntCard', next: '#huntNext', rep: '#huntRep', star: '#huntStar',
+  gen() { const c = pick(COLORS); return { speak: `Find something ${c.en}!`, html: `<div class="em">${SW(c.hex)}</div><div class="big">Find something ${c.en}!</div><div class="muted">Скажи: I see ${c.en}!</div>` }; }
+});
+makeChat({
+  box: '#chatCl', replies: '#repCl', start: '#startCl',
+  steps: () => { objBag = []; return [sColor(), sColor(), sColor(), sFav()]; }
+});
+
+// ===== 4. Numbers =====
+makeTiles($('#gNm'), NUMS, 'nm', x => `<div class="em" style="font-family:Comfortaa">${x.n}</div><div class="nstars">${'⭐'.repeat(x.n)}</div>`);
+song('#kNm', '#gNm', [
+  'One,:C4:1 two,:C4:1 three,:G4:1 four,:G4:1 five,:A4:1 hoo~:A4:1 ray!:G4:2',
+  'Six,:F4:1 sev~:F4:1 en,:E4:1 eight,:E4:1 nine,:D4:1 ten,:D4:1 yes!:C4:2',
+  'Ten,:G4:1 nine,:G4:1 eight,:F4:1 sev~:F4:1 en,:E4:1 six,:E4:1 five:D4:2',
+  'Four,:G4:1 three,:G4:1 two,:F4:1 one,:F4:1 blast:E4:1 off,:E4:1 go!:D4:2',
+  'One,:C4:1 two,:C4:1 three,:G4:1 four,:G4:1 five,:A4:1 hoo~:A4:1 ray!:G4:2',
+  'Six,:F4:1 sev~:F4:1 en,:E4:1 eight,:E4:1 nine,:D4:1 ten,:D4:1 yes!:C4:2'
+], { one: 'one', two: 'two', three: 'three', four: 'four', five: 'five', six: 'six', sev: 'seven', eight: 'eight', nine: 'nine', ten: 'ten' }, [110, 80]);
+makeQuiz({
+  opts: '#nmOpts', info: '#nmInfo', start: '#nmStart', rep: '#nmRep', rounds: 8, done: () => charge('num'),
+  next() {
+    const n = rnd10(), em = pick(['🍎', '⭐', '🎈', '🍪', '🚀', '🐱']); const set = new Set([n]);
+    while (set.size < 4) set.add(rnd10());
+    return {
+      show: () => { $('#nmPic').textContent = em.repeat(n); },
+      options: shuffle([...set].map(x => ({ label: String(x), ok: x === n }))), speak: 'How many?',
+      after: () => say(cap(NW[n]) + '!')
+    };
+  }
+});
+(function () {
+  const pad = $('#rocketPad'), info = $('#rocketInfo'), rk = $('#rocket');
+  let need = 0, dir = -1, on = false;
+  function run(d) {
+    dir = d; need = d < 0 ? 10 : 1; on = true; rk.className = 'rocket';
+    info.textContent = d < 0 ? 'Начни с десяти!' : 'Начни с единицы!';
+    pad.innerHTML = shuffle([1, 2, 3, 4, 5, 6, 7, 8, 9, 10]).map(n => `<div class="opt" data-n="${n}">${n}</div>`).join('');
+    $$('.opt', pad).forEach(el => el.onclick = () => {
+      if (!on) return; const n = +el.dataset.n;
+      if (n === need) {
+        el.classList.add('right'); say(NW[n], { rate: 1 }); Sfx.ding(); need += dir;
+        if (need < 1 || need > 10) {
+          on = false; info.textContent = '';
+          setTimeout(() => { say(d < 0 ? 'Blast off!' : 'Hooray!', { pitch: .8 }); if (d < 0) rk.classList.add('go'); Stars.add(2); bigWin(d < 0 ? 'Blast off!' : 'Hooray!'); }, 700);
+        }
+      } else { animate(el, 'shake'); Sfx.oops(); }
+    });
+  }
+  $('#rkDown').onclick = () => run(-1); $('#rkUp').onclick = () => run(1);
+  pad.innerHTML = '<div class="muted" style="grid-column:1/-1">Нажми кнопку ниже</div>';
+})();
+makeMemory($('#memNm'), () => shuffle(NUMS).slice(0, 6).map(x => ({ id: x.k, a: `<span style="font-size:34px">${x.n}</span>`, b: x.en, say: x.en })));
+makeChat({
+  box: '#chatNm', replies: '#repNm', start: '#startNm',
+  steps: () => [sAge(), sNum(), sNum(), sNum(), sLucky()]
+});
+
+// ===== 5. Emotions =====
+makeTiles($('#gEm'), EMOS, 'em', x => `<div class="em">${x.em}</div>`);
+song('#kEm', '#gEm', [
+  'I:E4:1 am:D4:1 hap~:C4:1 py,:D4:1 I:E4:1 am:E4:1 sad:E4:2',
+  'I:D4:1 am:D4:1 scared,:D4:2 I:E4:1 am:G4:1 tired:G4:2',
+  'I:E4:1 am:D4:1 an~:C4:1 gry,:D4:1 I:E4:1 am:E4:1 hun~:E4:1 gry:E4:1',
+  'How:D4:1 are:D4:1 you?:E4:1 I\'m:D4:1 fine!:C4:3'
+], { hap: 'happy', sad: 'sad', scared: 'scared', tired: 'tired', an: 'angry', hun: 'hungry', fine: 'fine' }, [100, 72]);
+makeQuiz({
+  opts: '#emOpts', info: '#emInfo', start: '#emStart', rep: '#emRep', rounds: 8, done: () => charge('emo'),
+  next() { const set = shuffle(EMOF).slice(0, 4), t = set[0]; return { options: shuffle(set.map(x => ({ label: x.em, ok: x === t, cls: 'emo' }))), speak: `I'm ${t.en}.`, after: () => toast(t.en) }; }
+});
+makeDeck({
+  card: '#feCard', next: '#feNext', rep: '#feRep', star: '#feStar',
+  gen() { const e = pick(EMOF); return { speak: `I'm ${e.en}.`, html: `<div class="em">${e.em}</div><div class="big">I'm ${e.en}.</div><div class="muted">Сделай такое лицо и скажи: I'm ${e.en}!</div>` }; }
+});
+makeMemory($('#memEm'), () => shuffle(EMOF).slice(0, 6).map(x => ({ id: x.k, a: `<span style="font-size:36px">${x.em}</span>`, b: x.en, say: x.en })));
+makeChat({
+  box: '#chatEm', replies: '#repEm', start: '#startEm',
+  steps: () => { const [a, b, c] = shuffle(EMOF); return [sHow(), sHungry(), sFace(a, b), { bot: "Now I'm happy! Dance with me!", big: true, opts: [{ t: '💃', say: 'Dance!', ok: true }, { t: '😴', say: 'Tired!' }] }]; }
+});
+
+// ===== 6. Dialogues =====
+const PH2 = [
+  ['Stand up, please! / Sit down, please!', 'стэнд ап плиз / сит даун плиз', 'Встань, пожалуйста! / Сядь, пожалуйста!', 'Please: пожалуйста. Добавляем к любой команде.', 'Stand up, please! Sit down, please!'],
+  ['Can you jump?', 'кэн ю джамп', 'Ты умеешь прыгать?', 'Вместо jump можно run, dance и другие слова.', 'Can you jump?'],
+  ['Yes, I can! / I can run.', 'ес ай кэн / ай кэн ран', 'Да, умею! / Я умею бегать.', 'I can: я умею. Дальше любое движение.', 'Yes, I can! I can run.'],
+  ['What color is it?', 'уот калэ из ит', 'Какого это цвета?', 'Color: цвет. It: это, он, она, оно.', 'What color is it?'],
+  ["It's red.", 'итс ред', 'Это красное.', 'It\'s: сокращение от It is.', "It's red."],
+  ['My favourite color is blue.', 'май фэйворит калэ из блу', 'Мой любимый цвет синий.', 'Favourite: любимый.', 'My favourite color is blue.'],
+  ['How many?', 'хау мэни', 'Сколько?', 'Спрашиваем про количество: яблок, звезд, друзей.', 'How many?'],
+  ["I'm happy. / I'm tired.", 'айм хэпи / айм тайэд', 'Я радуюсь. / Я устал.', 'I\'m: сокращение от I am. Дальше любое чувство.', "I'm happy. I'm tired."],
+  ['Are you hungry?', 'а ю хангри', 'Ты голоден?', 'Ответ: Yes, I am. / No, I\'m not.', 'Are you hungry?'],
+  ["Yes, I am. / No, I'm not.", 'ес ай эм /ноу айм нот', 'Да. / Нет.', 'Короткие ответы на вопросы с Are you...?', "Yes, I am. No, I'm not."]
+];
+$('#phrases').innerHTML = PH2.map((p, i) => `<div class="ph" data-i="${i}"><div class="en">${p[0]}</div><div class="tr">[${p[1]}]</div><div>${p[2]}</div><div class="h">${p[3]}</div></div>`).join('');
+$$('#phrases .ph').forEach(el => el.onclick = () => { say(PH2[+el.dataset.i][4]); animate(el, 'bounce'); });
+makeChat({
+  box: '#chatBig', replies: '#repBig', start: '#startBig',
+  steps: () => { objBag = []; return [
+    { bot: `Hello, ${kid()}!`, opts: [{ t: 'Hello, Bit!', ok: true }, { t: 'Goodbye!' }] },
+    sHow(), sMove(), sColor(), sNum(), sCan(pick(['jump', 'run', 'dance'])), sFav(), sTired(), sMove(), sColor(), sNum(),
+    { bot: `Goodbye, ${kid()}!`, opts: [{ t: 'Bye, Bit!', ok: true }, { t: 'Hello!' }] }
+  ]; }
+});
+const BUILD = () => [
+  { ru: 'Ты умеешь прыгать?', w: ['Can', 'you', 'jump?'] },
+  { ru: 'Да, я умею!', w: ['Yes,', 'I', 'can!'] },
+  { ru: 'Какого это цвета?', w: ['What', 'color', 'is', 'it?'] },
+  { ru: 'Это красное.', w: ["It's", 'red.'] },
+  { ru: 'Мой любимый цвет синий.', w: ['My', 'favourite', 'color', 'is', 'blue.'] },
+  { ru: 'Сядь, пожалуйста!', w: ['Sit', 'down,', 'please!'] },
+  { ru: 'Я голодный.', w: ["I'm", 'hungry.'] },
+  { ru: 'Ты устал?', w: ['Are', 'you', 'tired?'] }
+];
+let bIdx = 0, bPicked = [], bItems = BUILD(), bDone = new Set();
+function bRender() {
+  const it = bItems[bIdx]; $('#buildRu').textContent = it.ru + `  (${bIdx + 1} из ${bItems.length})`;
+  $('#slots').innerHTML = bPicked.map((k, j) => `<span class="wt" data-j="${j}">${esc(it.order[k])}</span>`).join('') || '<span class="muted">сюда</span>';
+  $('#pool').innerHTML = it.order.map((w, k) => `<span class="wt ${bPicked.includes(k) ? 'used' : ''}" data-k="${k}">${esc(w)}</span>`).join('');
+  $$('#pool .wt').forEach(t => t.onclick = () => { const k = +t.dataset.k; if (bPicked.includes(k)) return; bPicked.push(k); say(it.order[k].replace(/[?!.,]/g, '')); bRender(); });
+  $$('#slots .wt').forEach(t => t.onclick = () => { bPicked.splice(+t.dataset.j, 1); bRender(); });
+  $('#buildInfo').textContent = '';
+}
+function bLoad(i) { bIdx = (i + bItems.length) % bItems.length; const it = bItems[bIdx]; it.order = shuffle(it.w); if (it.order.join() === it.w.join() && it.w.length > 2) it.order = it.order.reverse(); bPicked = []; bRender(); }
+$('#buildCheck').onclick = () => {
+  const it = bItems[bIdx]; const ans = bPicked.map(k => it.order[k]).join(' ');
+  if (bPicked.length < it.w.length) { $('#buildInfo').textContent = 'Еще не все слова'; return; }
+  if (ans === it.w.join(' ')) { $('#buildInfo').textContent = '✔ Правильно!'; say(ans); if (!bDone.has(bIdx)) { bDone.add(bIdx); win('Yes!'); if (bDone.size === bItems.length) setTimeout(() => bigWin('All done!'), 1000); } }
+  else { $('#buildInfo').textContent = 'Почти! Попробуй поменять слова местами'; animate($('#slots'), 'shake'); Sfx.oops(); }
+};
+$('#buildReset').onclick = () => { bPicked = []; bRender(); };
+$('#buildNext').onclick = () => bLoad(bIdx + 1);
+bLoad(0);
+
+// ===== 7. Beat the clock =====
+let clk = { on: false, t: 60, score: 0, timer: null, cur: null };
+$('#clockBest').textContent = store.get('best', 0);
+const ALLW = [...MOVES, ...COLORS, ...NUMS, ...EMOF];
+const QT = {
+  move() { const s = shuffle(MOVES).slice(0, 4), t = s[0]; return { q: '👂 Что сказал Бит?', speak: t.say, opts: shuffle(s.map(x => ({ l: x.em, ok: x === t, cls: 'emo' }))) }; },
+  color() { const s = shuffle(COLORS).slice(0, 4), t = s[0]; return { q: '👂 Какой цвет?', speak: cap(t.en) + '.', opts: shuffle(s.map(x => ({ l: SW(x.hex), ok: x === t }))) }; },
+  num() { const s = shuffle(NUMS).slice(0, 4), t = s[0]; return { q: '👂 Какая цифра?', speak: cap(t.en) + '.', opts: shuffle(s.map(x => ({ l: String(x.n), ok: x === t }))) }; },
+  emo() { const s = shuffle(EMOF).slice(0, 4), t = s[0]; return { q: '👂 Что чувствует Бит?', speak: `I'm ${t.en}.`, opts: shuffle(s.map(x => ({ l: x.em, ok: x === t, cls: 'emo' }))) }; },
+  ru() { const s = shuffle(ALLW).slice(0, 3), t = s[0]; return { q: cap(t.en), speak: t.say || t.en, opts: shuffle(s.map(x => ({ l: x.ru, ok: x === t, cls: 'ru' }))) }; }
+};
+function clockQ() {
+  const q = pick([QT.move, QT.color, QT.num, QT.emo, QT.ru])(); clk.cur = q;
+  $('#clockQ').textContent = q.q;
+  $('#clockOpts').innerHTML = q.opts.map((x, i) => `<div class="opt ${x.cls || ''}" data-i="${i}">${x.l}</div>`).join('');
+  $$('#clockOpts .opt').forEach(el => el.onclick = () => {
+    if (!clk.on) return; const x = q.opts[+el.dataset.i];
+    if (x.ok) { clk.score++; $('#clockScore').textContent = clk.score; Sfx.ding(); el.classList.add('right'); setTimeout(() => { if (clk.on) clockQ(); }, 350); }
+    else { animate(el, 'shake'); Sfx.oops(); }
+  });
+  say(q.speak, { rate: .95 });
+}
+function clockEnd() {
+  clearInterval(clk.timer); clk.on = false; $('#clockOpts').innerHTML = '';
+  const best = store.get('best', 0); const rec = clk.score > best;
+  if (rec) { store.set('best', clk.score); $('#clockBest').textContent = clk.score; }
+  $('#clockQ').textContent = rec ? `Новый рекорд: ${clk.score}!` : `Результат: ${clk.score}`;
+  Stars.add(Math.min(5, Math.ceil(clk.score / 3))); bigWin(rec ? 'New record!' : 'Time!');
+  $('#clockStart').textContent = '▶ Еще раз'; renderSummary();
+}
+$('#clockStart').onclick = () => {
+  clearInterval(clk.timer); clk = { on: true, t: 60, score: 0, timer: null, cur: null };
+  $('#clockScore').textContent = 0; $('#clockTime').textContent = 60; $('#clockBar').style.width = '100%';
+  clockQ();
+  clk.timer = setInterval(() => { clk.t--; $('#clockTime').textContent = clk.t; $('#clockBar').style.width = (clk.t / 60 * 100) + '%'; if (clk.t <= 0) clockEnd(); }, 1000);
+};
+$('#clockRep').onclick = () => { if (clk.cur) say(clk.cur.speak); };
+$('#byeBtn').onclick = () => { bitSay(`Goodbye, ${kid()}! See you soon!`, '#bit2'); bigWin('Bye!'); };
+$('#bit2').onclick = () => bitSay(`Bye, ${kid()}!`, '#bit2');
+
+// ===== 8. Homework =====
+const HW = ['🎵 Спеть дома одну из четырех песенок и показать все движения', '🏃 Показать маме или папе шесть движений: «Jump! Clap! Run!...»', '🎨 Найти дома по одной вещи пяти цветов и сказать: «It\'s red!»', '🔢 Посчитать вслух до десяти и обратно: ten, nine... blast off!', '😊 Спросить маму или папу «How are you?» и ответить самому «I\'m happy / tired...»', '🎮 Сыграть в «Битву на время» два раза и побить рекорд', '📝 Сделать мини-тест'];
+const hwDone = store.get('hw', []);
+$('#hw').innerHTML = HW.map((h, i) => `<label class="check"><input type="checkbox" data-i="${i}" ${hwDone.includes(i) ? 'checked' : ''}> ${h}</label>`).join('');
+$$('#hw input').forEach(c => c.onchange = () => {
+  const i = +c.dataset.i; const arr = store.get('hw', []);
+  const next = c.checked ? [...new Set([...arr, i])] : arr.filter(x => x !== i); store.set('hw', next);
+  if (c.checked) { Sfx.ding(); if (next.length === HW.length) bigWin('Mission complete!'); }
+});
+
+// ===== 9. Teacher =====
+const GROUPS = [['🏃 Движения', MOVES], ['🎨 Цвета', COLORS], ['🔢 Цифры', NUMS], ['😊 Эмоции', EMOS]];
+const known2 = new Set(store.get('known2', []));
+function renderTracker() {
+  $('#tracker').innerHTML = GROUPS.map(([name, arr], g) => `<div class="wgrp"><b>${name}</b><div>${arr.map(x => `<span class="chip ${known2.has(g + ':' + x.k) ? 'sel' : ''}" data-id="${g}:${x.k}">${x.en}</span>`).join('')}</div></div>`).join('');
+  $$('#tracker .chip').forEach(c => c.onclick = () => { const id = c.dataset.id; known2.has(id) ? known2.delete(id) : known2.add(id); store.set('known2', [...known2]); renderTracker(); renderSummary(); });
+}
+function renderSummary() {
+  const total = GROUPS.reduce((s, [, a]) => s + a.length, 0);
+  const mods = MODS.filter(m => charged.has(m[0])).map(m => m[2]).join(', ');
+  $('#summary').innerHTML = `
+    <p class="sumline">Ученик: <b>${esc(kid())}</b></p>
+    <p class="sumline">Заряжено модулей: <b>${charged.size} из ${MODS.length}</b> (${mods || 'пока ни одного'})</p>
+    <p class="sumline">Звезд: <b>${Stars.n}</b>, уровень: <b>${Math.floor(Stars.n / 10) + 1}</b>, рекорд в битве: <b>${store.get('best', 0)}</b></p>
+    <p class="sumline">Уверенно знает: <b>${known2.size} из ${total}</b> слов</p>`;
+}
+$('#notes').value = store.get('notes', '');
+$('#notes').oninput = () => store.set('notes', $('#notes').value);
+$('#copyNotes').onclick = (e) => {
+  const words = GROUPS.map(([name, arr], g) => `${name}: ${arr.filter(x => known2.has(g + ':' + x.k)).map(x => x.en).join(', ') || 'пока нет'}`).join('\n');
+  copyText($('#summary').innerText + '\n' + words + '\nЗаметки: ' + $('#notes').value, e.target);
+};
+
+// ===== Levels =====
+window.onStars = (n) => {
+  const lvl = Math.floor(n / 10) + 1; const prev = +$('#lvlN').textContent;
+  $('#lvlN').textContent = lvl; $$('.lvlN2').forEach(e => e.textContent = lvl); $('#lvlBar').style.width = (n % 10) * 10 + '%';
+  if (lvl > prev) { setTimeout(() => { bigWin('Level up!'); }, 500); }
+  renderSummary();
+};
+coreInit(); renderTracker(); window.onStars(Stars.n);
+
+</script>
+</body>
+</html>
