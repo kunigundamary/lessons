@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#fff8ed">
+<title>My Toy Shop & Café — English with Pip</title>
+<style>
+:root{--ink:#29334a;--muted:#68738a;--cream:#fff8ed;--paper:#fffdf8;--pink:#ffb9bd;--peach:#ffd5b5;--yellow:#ffe69a;--mint:#bfe8d6;--blue:#c9e2ff;--lav:#ded4ff;--line:#eee5d9;--accent:#7964c8;--shadow:0 12px 32px #4b3b2412}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--cream);color:var(--ink);font-family:ui-rounded,"Trebuchet MS",system-ui,sans-serif;line-height:1.55}
+button,select{font:inherit}button{cursor:pointer;border:0}.top{position:sticky;top:0;z-index:10;background:#fffaf1ed;backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.top-inner{max-width:1120px;margin:auto;padding:10px 20px;display:flex;align-items:center;gap:14px;justify-content:space-between}.brand{font-weight:900;white-space:nowrap}.voice{display:flex;align-items:center;gap:7px;font-size:.88rem}.voice select{border:1px solid var(--line);border-radius:12px;padding:7px;background:white;color:var(--ink)}
+nav{max-width:1120px;margin:auto;padding:0 16px 10px;display:flex;gap:8px;overflow-x:auto}nav a{flex:0 0 auto;text-decoration:none;color:var(--ink);font-size:.85rem;font-weight:700;background:white;border:1px solid var(--line);padding:7px 12px;border-radius:99px}
+main{max-width:1000px;margin:auto;padding:24px 18px 70px}.hero{background:linear-gradient(130deg,#ffe4d4,#fff0bd 55%,#e5ddff);border-radius:30px;padding:34px 28px;display:grid;grid-template-columns:1.3fr .7fr;gap:20px;align-items:center;box-shadow:var(--shadow);overflow:hidden}.eyebrow{text-transform:uppercase;letter-spacing:.12em;font-size:.75rem;font-weight:900;color:#7964a0}.hero h1{font-size:clamp(2.2rem,6vw,4.2rem);line-height:1.02;margin:10px 0}.hero p{max-width:560px;color:#515b70}.pip{font-size:clamp(6rem,16vw,10rem);text-align:center;filter:drop-shadow(0 10px 6px #594b3320);animation:bob 3s ease-in-out infinite}@keyframes bob{50%{transform:translateY(-9px) rotate(3deg)}}
+.pill{display:inline-flex;background:#fff9;border-radius:99px;padding:6px 12px;font-size:.85rem;font-weight:800;margin:4px 5px 0 0}.section{margin-top:30px;scroll-margin-top:115px}.section-head{display:flex;align-items:center;gap:12px;margin-bottom:14px}.section-head .emoji{font-size:2rem}.section h2{font-size:clamp(1.5rem,4vw,2rem);margin:0}.sub{color:var(--muted);margin:4px 0 16px}.panel{background:var(--paper);border:1px solid var(--line);border-radius:24px;padding:22px;box-shadow:var(--shadow)}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:12px}.word{background:white;border:2px solid var(--line);border-radius:19px;padding:14px 10px;text-align:center;transition:.18s;min-height:145px;color:var(--ink)}.word:hover,.word:focus-visible{transform:translateY(-3px);border-color:#c4b7f4;outline:0}.word .pic{font-size:2.8rem;display:block}.word strong{display:block;font-size:1.03rem}.word small{color:var(--muted)}.word .phon{font-size:.78rem;color:#8a78b9}.actions{display:flex;flex-wrap:wrap;gap:9px;margin-top:15px}.btn{background:var(--accent);color:white;padding:10px 16px;border-radius:13px;font-weight:800;box-shadow:0 4px 0 #5947a2}.btn:active{transform:translateY(2px);box-shadow:0 2px 0 #5947a2}.btn.alt{background:#e9e4ff;color:#55449c;box-shadow:none}.btn.soft{background:#e7f4ed;color:#315d4b;box-shadow:none}.btn.orange{background:#f29a62;color:white;box-shadow:0 4px 0 #ce7947}.hint{background:#f4f0ff;border-radius:15px;padding:13px 15px;margin:14px 0;color:#51457e}.teacher{background:#fff4dc;border-left:4px solid #f0bd5c;padding:12px 14px;border-radius:10px;color:#6e5527;font-size:.9rem;margin-top:14px}.teacher summary{font-weight:900;cursor:pointer}.teacher p{margin-bottom:0}.sentence{font-size:clamp(1.25rem,3vw,1.8rem);font-weight:900;text-align:center;padding:14px;color:#55449c}.translation{text-align:center;color:var(--muted);margin-top:-8px}.dialogue{display:grid;gap:10px;max-width:690px;margin:15px auto}.line{display:flex;gap:10px;align-items:flex-start}.line.pipline{flex-direction:row-reverse}.bubble{padding:12px 16px;border-radius:18px;background:#e9e4ff;max-width:82%;font-weight:700}.pipline .bubble{background:#ffebd9}.speaker{font-size:1.8rem}.bubble small{display:block;font-weight:400;color:#6b7180}.choice-row{display:flex;flex-wrap:wrap;gap:9px;justify-content:center}.choice{background:white;border:2px solid var(--line);border-radius:14px;padding:10px 14px;font-weight:800;color:var(--ink)}.choice.correct{background:#dff5e9;border-color:#79c69d}.choice.wrong{background:#ffe4e4;border-color:#e99}.feedback{min-height:28px;text-align:center;font-weight:800;margin-top:10px}.gamebox{background:linear-gradient(135deg,#f1edff,#fff8e9);border-radius:20px;padding:18px;margin-top:14px}.big-emoji{text-align:center;font-size:4rem}.progress{height:8px;background:#eee8dc;border-radius:99px;overflow:hidden;margin:10px 0}.progress span{display:block;height:100%;background:#9c8be4;width:0;transition:.3s}.cards-row{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}.mini-card{background:white;border:1px solid var(--line);border-radius:16px;padding:12px;text-align:center;min-width:110px}.mini-card b{display:block}.dialogue-task{background:#fff7e9;border-radius:20px;padding:18px}.turn{display:flex;gap:10px;flex-wrap:wrap;align-items:center;justify-content:center;margin-top:10px}.turn select{padding:10px;border:2px solid var(--line);border-radius:12px;background:white}.result{font-weight:900;text-align:center;margin-top:12px;min-height:25px}.footer{text-align:center;color:var(--muted);padding:30px 10px}.homework{display:grid;grid-template-columns:1fr 1fr;gap:14px}.homework article{background:white;border:1px solid var(--line);border-radius:18px;padding:16px}.tag{font-size:.75rem;font-weight:900;color:#806eb8;text-transform:uppercase;letter-spacing:.08em}.hide{display:none!important}
+@media(max-width:650px){.hero{grid-template-columns:1fr;text-align:center;padding:26px 20px}.hero p{margin-left:auto;margin-right:auto}.pip{font-size:6rem}.top-inner{flex-wrap:wrap}.homework{grid-template-columns:1fr}.panel{padding:16px}.word{min-height:130px}}
+@media print{.top,nav,.actions,.btn,.teacher{display:none!important}body{background:white}.panel,.hero{box-shadow:none;break-inside:avoid}}
+</style>
+</head>
+<body>
+<header class="top">
+ <div class="top-inner"><div class="brand">🐶 English with Pip</div><div class="voice">🔊 Голос <select id="voiceSelect" aria-label="Выбрать голос"><option value="">По умолчанию</option></select><button class="btn alt" onclick="speak('Hello! Let’s play!')">▶</button></div></div>
+ <nav>
+  <a href="#toys">🧸 Toys</a><a href="#havegot">💬 Have got</a><a href="#shop">🛍 Toy shop</a><a href="#food">🍓 Food</a><a href="#cafe">☕ Café</a><a href="#challenge">🎯 Challenge</a><a href="#homework">🏠 Homework</a>
+ </nav>
+</header>
+<main>
+<section class="hero">
+ <div><div class="eyebrow">A little English adventure · lesson 2</div><h1>My Toy Shop<br>& Café!</h1><p>Привет! Сегодня мы заглянем в магазин игрушек, познакомимся с вкусной едой и научимся разговаривать по-английски.</p><div><span class="pill">I have got…</span><span class="pill">Do you like…?</span><span class="pill">Let's talk!</span></div></div>
+ <div class="pip" aria-label="Пёс Пип">🐶</div>
+</section>
+<section class="section" id="toys">
+ <div class="section-head"><span class="emoji">🧸</span><div><h2>1. What's in the toy box?</h2><div class="sub">Нажимай на карточки: слушай и повторяй.</div></div></div>
+ <div class="panel"><div class="grid" id="toyGrid"></div><div class="actions"><button class="btn" onclick="speak('What is in the toy box? A teddy bear, a doll, a ball, a robot, a car and a kite!')">🔊 Послушать все слова</button><button class="btn alt" onclick="shuffleWords('toyGrid',toys)">Перемешать карточки ↻</button></div>
+ <details class="teacher"><summary>Учителю</summary><p>Сначала введите 5–6 слов. Необязательно требовать самостоятельного воспроизведения всех слов: часть можно узнавать на слух. Попросите Агату выбрать любимую игрушку и назвать её.</p></details></div>
+</section>
+<section class="section" id="havegot">
+ <div class="section-head"><span class="emoji">💬</span><div><h2>2. I have got…</h2><div class="sub">У меня есть…</div></div></div>
+ <div class="panel">
+  <div class="sentence">I have got a teddy bear.</div><div class="translation">У меня есть плюшевый мишка.</div>
+  <div class="hint"><b>Запомни:</b> I have got a… = У меня есть…<br>Have you got a…? = У тебя есть…?<br>Yes, I have. / No, I haven't.</div>
+  <div class="sentence" style="font-size:1.2rem">Have you got a robot?</div>
+  <div class="choice-row" id="haveChoices"><button class="choice" onclick="answer(this,'Yes, I have!')">Yes, I have!</button><button class="choice" onclick="answer(this,'No, I haven’t!')">No, I haven't!</button></div><div class="feedback" id="haveFeedback">Выбери ответ и произнеси его вслух.</div>
+  <div class="gamebox"><div class="tag">Build your sentence</div><h3 style="text-align:center;margin:5px">Собери предложение</h3><p style="text-align:center">Выбери игрушку, чтобы рассказать, что у тебя есть.</p><div class="cards-row" id="buildToys"></div><div class="sentence" id="builtSentence">I have got…</div><div class="actions" style="justify-content:center"><button class="btn" onclick="speak(document.getElementById('builtSentence').textContent)">🔊 Послушать</button></div></div>
+ </div>
+</section>
+<section class="section" id="shop">
+ <div class="section-head"><span class="emoji">🛍️</span><div><h2>3. At the toy shop</h2><div class="sub">Слушай диалог, затем разыграй его по ролям.</div></div></div>
+ <div class="panel">
+  <div class="dialogue">
+   <div class="line"><span class="speaker">👧</span><div class="bubble">Hello!<small>Привет!</small></div></div>
+   <div class="line pipline"><span class="speaker">🐶</span><div class="bubble">Hello! Can I help you?<small>Здравствуйте! Я могу вам помочь?</small></div></div>
+   <div class="line"><span class="speaker">👧</span><div class="bubble">Have you got a robot?<small>У вас есть робот?</small></div></div>
+   <div class="line pipline"><span class="speaker">🐶</span><div class="bubble">Yes, I have! Here you are.<small>Да! Вот, пожалуйста.</small></div></div>
+   <div class="line"><span class="speaker">👧</span><div class="bubble">Thank you!<small>Спасибо!</small></div></div>
+   <div class="line pipline"><span class="speaker">🐶</span><div class="bubble">You're welcome!<small>Пожалуйста! (в ответ на спасибо)</small></div></div>
+  </div>
+  <div class="actions" style="justify-content:center"><button class="btn" onclick="playDialogue()">🔊 Послушать диалог</button><button class="btn alt" onclick="toggleTranslation()">Показать / скрыть перевод</button></div>
+  <div class="gamebox"><div class="tag">Your turn!</div><h3 style="text-align:center">Теперь ты покупатель</h3><p style="text-align:center">Выбери, какую игрушку ты хочешь купить, и скажи вопрос Пипу.</p><div class="cards-row" id="shopChoices"></div><div class="sentence" id="shopPrompt">Have you got a…?</div><div class="actions" style="justify-content:center"><button class="btn" onclick="speak(document.getElementById('shopPrompt').textContent)">🔊 Повторить вопрос</button><button class="btn soft" onclick="shopReply()">Ответ Пипа 🐶</button></div><div class="feedback" id="shopReply"></div></div>
+  <details class="teacher"><summary>Учителю</summary><p>Сначала прочитайте диалог по ролям. Затем поменяйтесь: преподаватель — покупатель, Агата — продавец. Не требуйте идеального произношения всех реплик: важнее, чтобы ребёнок понимал смысл и мог поддержать разговор.</p></details>
+ </div>
+</section>
+<section class="section" id="food">
+ <div class="section-head"><span class="emoji">🍓</span><div><h2>4. Yummy food!</h2><div class="sub">А теперь заглянем в кафе. Нажимай на еду и повторяй.</div></div></div>
+ <div class="panel"><div class="grid" id="foodGrid"></div>
+  <div class="hint"><b>Little words:</b> food — еда · drink — напиток · yummy — вкусно!</div>
+  <div class="gamebox"><div class="tag">Do you like…?</div><div class="sentence">I like apples. 🍎</div><div class="translation">Мне нравятся яблоки.</div><div class="sentence" style="font-size:1.25rem">I don't like milk. 🥛</div><div class="translation">Я не люблю молоко.</div><hr style="border:0;border-top:1px solid var(--line);margin:18px 0"><div class="sentence" style="font-size:1.35rem">Do you like pizza?</div><div class="choice-row"><button class="choice" onclick="likeAnswer('Yes, I do!')">Yes, I do!</button><button class="choice" onclick="likeAnswer('No, I don’t!')">No, I don't!</button></div><div class="feedback" id="likeFeedback">Ответь про себя — здесь нет неправильного ответа!</div></div>
+  <details class="teacher"><summary>Учителю</summary><p>Для активного словаря достаточно 5–6 продуктов. Остальные можно оставить для узнавания. Попросите Агату сказать, что она любит и что не любит. Если конструкция Do you like? пока сложна, сначала отработайте I like / I don't like.</p></details>
+ </div>
+</section>
+<section class="section" id="cafe">
+ <div class="section-head"><span class="emoji">☕</span><div><h2>5. At the café</h2><div class="sub">Вежливо заказываем еду и напитки.</div></div></div>
+ <div class="panel">
+  <div class="dialogue">
+   <div class="line pipline"><span class="speaker">🐶</span><div class="bubble">Hello! What would you like?<small>Здравствуйте! Что бы вы хотели?</small></div></div>
+   <div class="line"><span class="speaker">👧</span><div class="bubble">I'd like some juice, please.<small>Я бы хотела сок, пожалуйста.</small></div></div>
+   <div class="line pipline"><span class="speaker">🐶</span><div class="bubble">Here you are!<small>Вот, пожалуйста!</small></div></div>
+   <div class="line"><span class="speaker">👧</span><div class="bubble">Thank you!<small>Спасибо!</small></div></div>
+   <div class="line pipline"><span class="speaker">🐶</span><div class="bubble">You're welcome!<small>Не за что!</small></div></div>
+  </div>
+  <div class="hint"><b>Фраза дня:</b> I'd like… = Я бы хотел(а)…<br>Вежливое please — «пожалуйста» — добавляем, когда просим.</div>
+  <div class="dialogue-task"><div class="tag">Let's order!</div><h3 style="text-align:center;margin:5px">Сделай заказ</h3><p style="text-align:center">Выбери, что хочешь заказать, и произнеси фразу.</p><div class="cards-row" id="orderChoices"></div><div class="sentence" id="orderSentence">I'd like some juice, please.</div><div class="actions" style="justify-content:center"><button class="btn" onclick="speak(document.getElementById('orderSentence').textContent)">🔊 Сказать заказ</button><button class="btn alt" onclick="cafeReply()">Ответ официанта</button></div><div class="feedback" id="cafeFeedback"></div></div>
+  <details class="teacher"><summary>Учителю</summary><p>I'd like — готовая разговорная формула, её можно выучить целиком, не разбирая пока грамматику. Сыграйте диалог дважды, поменявшись ролями. Если для Агаты это слишком много, оставьте только What would you like? — I'd like juice, please.</p></details>
+ </div>
+</section>
+<section class="section" id="challenge">
+ <div class="section-head"><span class="emoji">🎯</span><div><h2>6. Pip's big challenge!</h2><div class="sub">Проверь, что ты запомнила. Слушай вопрос и выбирай ответ.</div></div></div>
+ <div class="panel">
+  <div class="progress"><span id="progressBar"></span></div><div class="tag" id="qCount">Question 1 of 6</div>
+  <div class="big-emoji" id="qEmoji">🧸</div><h3 id="question" style="text-align:center">Как сказать «У меня есть мяч»?</h3>
+  <div class="choice-row" id="quizChoices"></div><div class="feedback" id="quizFeedback"></div>
+  <div class="actions" style="justify-content:center"><button class="btn alt" onclick="readQuestion()">🔊 Послушать</button><button class="btn" id="nextQ" onclick="nextQuestion()" disabled>Дальше →</button></div>
+ </div>
+</section>
+<section class="section" id="homework">
+ <div class="section-head"><span class="emoji">🏠</span><div><h2>7. Homework</h2><div class="sub">Немного английского до следующей встречи.</div></div></div>
+ <div class="panel"><div class="homework">
+  <article><div class="tag">Task 1 · Words</div><h3>My toy box</h3><p>Нарисуй 3 любимые игрушки и подпиши их по-английски.</p><p><b>I have got a…</b></p></article>
+  <article><div class="tag">Task 2 · Speaking</div><h3>My favourite food</h3><p>Назови 2 продукта, которые любишь, и один, который не любишь.</p><p><b>I like… / I don't like…</b></p></article>
+  <article><div class="tag">Task 3 · Dialogue</div><h3>At the shop</h3><p>Разыграйте с кем-нибудь короткий диалог в магазине игрушек. Поменяйтесь ролями.</p><p><b>Have you got a…?</b></p></article>
+  <article><div class="tag">Task 4 · Bonus</div><h3>At the café</h3><p>Сделай заказ в воображаемом кафе.</p><p><b>I'd like some… please.</b></p></article>
+ </div><div class="actions"><button class="btn" onclick="window.print()">🖨️ Распечатать домашнее задание</button></div>
+ <details class="teacher"><summary>Карточка для родителей</summary><p>Попросите ребёнка показать рисунок игрушек и сказать: I have got a… Спросите Do you like pizza? и помогите ответить Yes, I do / No, I don't. Можно поиграть в кафе: ребёнок делает заказ по-английски. Не нужно объяснять грамматику — достаточно выслушать и похвалить за попытку говорить.</p></details>
+ </div>
+</section>
+<div class="footer">🐶 Great job, superstar! You can talk about your toys and food! ⭐<br><small>English with Pip · Keep learning and having fun!</small></div>
+</main>
+<script>
+const toys=[
+ {e:"🧸",en:"teddy bear",ru:"плюшевый мишка",ipa:"/ˈtedi beə/"},{e:"🪆",en:"doll",ru:"кукла",ipa:"/dɒl/"},{e:"⚽",en:"ball",ru:"мяч",ipa:"/bɔːl/"},{e:"🤖",en:"robot",ru:"робот",ipa:"/ˈrəʊbɒt/"},{e:"🚗",en:"car",ru:"машинка",ipa:"/kɑː/"},{e:"🪁",en:"kite",ru:"воздушный змей",ipa:"/kaɪt/"},{e:"🚂",en:"train",ru:"поезд",ipa:"/treɪn/"},{e:"🧱",en:"blocks",ru:"кубики",ipa:"/blɒks/"}];
+const foods=[
+ {e:"🍎",en:"apple",ru:"яблоко",ipa:"/ˈæpəl/"},{e:"🍌",en:"banana",ru:"банан",ipa:"/bəˈnɑːnə/"},{e:"🍕",en:"pizza",ru:"пицца",ipa:"/ˈpiːtsə/"},{e:"🥪",en:"sandwich",ru:"сэндвич",ipa:"/ˈsænwɪdʒ/"},{e:"🍦",en:"ice cream",ru:"мороженое",ipa:"/ˌaɪs ˈkriːm/"},{e:"🥛",en:"milk",ru:"молоко",ipa:"/mɪlk/"},{e:"🧃",en:"juice",ru:"сок",ipa:"/dʒuːs/"},{e:"🍓",en:"strawberry",ru:"клубника",ipa:"/ˈstrɔːbəri/"}];
+function renderWords(id,data){document.getElementById(id).innerHTML=data.map(x=>`<button class="word" onclick="speak('${x.en.replace(/'/g,"\\'")}')" aria-label="${x.en}, ${x.ru}"><span class="pic">${x.e}</span><strong>${x.en}</strong><small>${x.ru}</small><span class="phon">${x.ipa}</span></button>`).join('')}
+function shuffleWords(id,data){renderWords(id,[...data].sort(()=>Math.random()-.5))}
+renderWords('toyGrid',toys);renderWords('foodGrid',foods);
+function speak(text){if(!('speechSynthesis'in window)){alert('Озвучивание не поддерживается этим браузером.');return}speechSynthesis.cancel();let u=new SpeechSynthesisUtterance(text);u.lang='en-GB';let v=voices.find(v=>v.name===document.getElementById('voiceSelect').value);if(v)u.voice=v;u.rate=.88;speechSynthesis.speak(u)}
+let voices=[];function loadVoices(){voices=speechSynthesis.getVoices().filter(v=>v.lang.toLowerCase().startsWith('en'));let s=document.getElementById('voiceSelect');s.innerHTML='<option value="">По умолчанию</option>'+voices.map(v=>`<option value="${v.name}">${v.name} (${v.lang})</option>`).join('')}if('speechSynthesis'in window){loadVoices();speechSynthesis.onvoiceschanged=loadVoices}
+function answer(el,msg){document.querySelectorAll('#haveChoices .choice').forEach(b=>b.classList.remove('correct','wrong'));el.classList.add('correct');document.getElementById('haveFeedback').textContent=msg+' Отлично!'}
+function likeAnswer(msg){document.getElementById('likeFeedback').textContent=msg+' Great!'}
+document.getElementById('buildToys').innerHTML=toys.slice(0,6).map(x=>`<button class="mini-card choice" onclick="build('${x.en}')"><span style="font-size:2rem">${x.e}</span><b>${x.en}</b></button>`).join('');
+function build(word){document.getElementById('builtSentence').textContent='I have got a '+word+'.';}
+let selectedShop='robot';
+document.getElementById('shopChoices').innerHTML=toys.slice(0,6).map(x=>`<button class="mini-card choice" onclick="selectShop('${x.en}',this)"><span style="font-size:2rem">${x.e}</span><b>${x.en}</b></button>`).join('');
+function selectShop(w,el){selectedShop=w;document.querySelectorAll('#shopChoices .choice').forEach(x=>x.classList.remove('correct'));el.classList.add('correct');document.getElementById('shopPrompt').textContent='Have you got a '+w+'?';document.getElementById('shopReply').textContent=''}
+function shopReply(){document.getElementById('shopReply').textContent='🐶 Yes, I have! Here you are.';speak('Yes, I have! Here you are.')}
+function playDialogue(){let lines=['Hello!','Hello! Can I help you?','Have you got a robot?','Yes, I have! Here you are.','Thank you!','You are welcome!'];let i=0;function next(){if(i<lines.length){speak(lines[i++]);setTimeout(next,1700)}}next()}
+function toggleTranslation(){document.querySelectorAll('.bubble small').forEach(x=>x.classList.toggle('hide'))}
+document.getElementById('orderChoices').innerHTML=foods.filter(x=>['apple','pizza','sandwich','ice cream','milk','juice'].includes(x.en)).map(x=>`<button class="mini-card choice" onclick="selectOrder('${x.en}',this)"><span style="font-size:2rem">${x.e}</span><b>${x.en}</b></button>`).join('');
+function selectOrder(w,el){document.querySelectorAll('#orderChoices .choice').forEach(x=>x.classList.remove('correct'));el.classList.add('correct');let drink=['milk','juice'].includes(w);document.getElementById('orderSentence').textContent="I'd like "+(drink?'some ':'a ')+w+", please.";document.getElementById('cafeFeedback').textContent=''}
+function cafeReply(){document.getElementById('cafeFeedback').textContent='🐶 Here you are!';speak('Here you are!')}
+const questions=[
+ {e:'⚽',q:'Как сказать «У меня есть мяч»?',a:['I have got a ball.','I like a ball.','I can ball.'],c:0,read:'How do you say I have got a ball?'},
+ {e:'🤖',q:'Как спросить «У тебя есть робот?»',a:['Do you like a robot?','Have you got a robot?','Can you robot?'],c:1,read:'Have you got a robot?'},
+ {e:'🍎',q:'Как сказать «Я люблю яблоки»?',a:["I have got apples.","I like apples.","I am apples."],c:1,read:'I like apples.'},
+ {e:'🥛',q:'Как ответить на Do you like milk? (если любишь)',a:['Yes, I do!','Yes, I have!','Yes, I am!'],c:0,read:'Do you like milk?'},
+ {e:'🧃',q:"Что значит I'd like some juice, please?",a:['Я не люблю сок.','У меня есть сок.','Я бы хотел(а) сок, пожалуйста.'],c:2,read:"I'd like some juice, please."},
+ {e:'🐶',q:'Что сказать в ответ на Thank you?',a:['Here you are!','You are welcome!','Good night!'],c:1,read:'Thank you!'}];
+let qi=0,score=0,locked=false;
+function showQ(){let q=questions[qi];locked=false;document.getElementById('qCount').textContent=`Question ${qi+1} of ${questions.length}`;document.getElementById('progressBar').style.width=(qi/questions.length*100)+'%';document.getElementById('qEmoji').textContent=q.e;document.getElementById('question').textContent=q.q;document.getElementById('quizFeedback').textContent='';document.getElementById('nextQ').disabled=true;document.getElementById('nextQ').textContent=qi===questions.length-1?'Результат':'Дальше →';document.getElementById('quizChoices').innerHTML=q.a.map((a,i)=>`<button class="choice" onclick="checkQ(${i},this)">${a}</button>`).join('')}
+function checkQ(i,el){if(locked)return;locked=true;let q=questions[qi];if(i===q.c){score++;el.classList.add('correct');document.getElementById('quizFeedback').textContent='⭐ Correct! Молодец!'}else{el.classList.add('wrong');document.querySelectorAll('#quizChoices .choice')[q.c].classList.add('correct');document.getElementById('quizFeedback').textContent='Почти! Посмотри на правильный ответ и повтори.'}document.getElementById('nextQ').disabled=false}
+function nextQuestion(){if(qi<questions.length-1){qi++;showQ()}else{document.getElementById('qCount').textContent='Finished!';document.getElementById('qEmoji').textContent='🏆';document.getElementById('question').textContent=`Ты ответила правильно на ${score} из ${questions.length} вопросов!`;document.getElementById('quizChoices').innerHTML='';document.getElementById('quizFeedback').textContent='Great job!';document.getElementById('progressBar').style.width='100%';document.getElementById('nextQ').textContent='Начать заново';document.getElementById('nextQ').disabled=false;document.getElementById('nextQ').onclick=()=>{qi=0;score=0;document.getElementById('nextQ').onclick=nextQuestion;showQ()}}}
+function readQuestion(){speak(questions[qi].read)}showQ();
+</script>
+</body>
+</html>
