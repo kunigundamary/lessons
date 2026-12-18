@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bit’s English Adventures — Lesson 3</title>
+<style>
+:root{--cream:#fff8ec;--sky:#8fd3f4;--blue:#2e5e8c;--navy:#1f3a5f;--yellow:#ffd25a;--coral:#ff7f6b;--green:#7bc67b;--ink:#3b2a1e;--muted:#8c7968;--shadow:0 5px 0 rgba(139,94,60,.10),0 10px 24px rgba(139,94,60,.10)}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--cream);color:var(--ink);font:18px/1.48 'Nunito','Trebuchet MS',Arial,sans-serif}
+h1,h2,h3{font-family:'Trebuchet MS',Arial,sans-serif;line-height:1.2;margin:.2em 0 .45em}h1{font-size:clamp(28px,5vw,42px)}h2{font-size:clamp(23px,4vw,30px)}h3{font-size:21px}
+header{position:sticky;top:0;z-index:20;background:#fff8ecf5;border-bottom:3px dashed #f1dcc0;padding:8px 12px}.toprow{max-width:1100px;margin:auto;display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}.brand{font-weight:900;font-size:20px;color:var(--blue)}.stars{background:#fff;border-radius:30px;padding:4px 15px;box-shadow:var(--shadow);font-weight:900}
+nav{max-width:1100px;margin:8px auto 0;display:flex;gap:7px;overflow-x:auto;padding:3px 0 6px}nav button{flex:0 0 auto;background:#fff;color:var(--blue);padding:9px 13px;border-radius:14px;font-size:15px}nav button.active{background:var(--yellow);color:#493d28}
+.wrap{max-width:1000px;margin:auto;padding:12px}.tab{display:none}.tab.active{display:block}.card{background:white;border-radius:22px;padding:18px;margin:14px 0;box-shadow:var(--shadow)}.hero{background:linear-gradient(135deg,#e4f5ff,#fff0d1);text-align:center;padding:22px}.row,.palette,.moods,.tiles,.letters,.wordtiles,.choices{display:flex;gap:10px;align-items:center;justify-content:center;flex-wrap:wrap}
+button{border:0;border-radius:14px;padding:10px 15px;background:var(--sky);color:#203e59;font-weight:900;font-size:16px;cursor:pointer;box-shadow:0 3px 0 #c9e4ef}button:active{transform:translateY(2px);box-shadow:none}button.secondary{background:#fff0c8}button.green{background:#bde8bd}button.coral{background:#ffd0c8}button:disabled{opacity:.5;cursor:default}
+input{font:inherit;padding:9px 12px;border:2px solid #d9e9ef;border-radius:12px;width:min(100%,230px)}
+.bit{width:180px;max-width:45vw;height:auto;filter:drop-shadow(0 7px 5px #00000016)}.speech{background:#fff;border:3px solid var(--blue);border-radius:18px;padding:12px 18px;font-size:19px;font-weight:900;display:inline-block;margin:8px}
+.swatch{width:42px;height:42px;padding:0;border-radius:50%;border:3px solid white;box-shadow:0 0 0 2px #aaa}.swatch.sel{outline:4px solid var(--yellow)}.mood{font-size:25px;background:white;border:2px solid #ddd;padding:7px 12px}.mood.sel{background:#fff0c8}
+.vocab-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(135px,1fr));gap:12px}.vocab{background:#fff;border-radius:18px;padding:14px 8px;text-align:center;border:2px solid #edf0ed;cursor:pointer;box-shadow:0 3px 0 #eee}.vocab:active{transform:scale(.98)}.emoji{font-size:38px;display:block}.word{font-size:21px;font-weight:900;color:var(--blue)}.ipa{font-size:14px;color:#8a7664}.meaning{font-size:15px;color:var(--muted)}
+.hint,.teacher,.success,.session{padding:12px 15px;border-radius:15px;margin:12px 0}.hint{background:#fff3d5;border-left:5px solid var(--yellow)}.teacher{background:#edf8fc;border-left:5px solid var(--sky);font-size:15px}.success{background:#e8f7e8;border-left:5px solid var(--green);font-weight:800}.session{background:#f0edff;border-left:5px solid #a88bd4}
+.gamebox{background:#f6fbff;border-radius:18px;padding:16px;text-align:center}.bigword{font-size:34px;font-weight:900;color:var(--blue);letter-spacing:2px}.choice{min-width:95px;background:white;border:2px solid #dcecf3}.letter{font-size:30px;font-weight:900;background:#fff0c8;padding:9px 16px;border-radius:12px}.progress{height:12px;background:#eee;border-radius:20px;overflow:hidden}.progress span{display:block;height:100%;background:var(--green);width:0}
+.checklist label{display:block;padding:7px 0}.checklist input{width:auto;transform:scale(1.25);margin-right:8px}
+.links a{color:#245e8a;font-weight:800}.small{font-size:14px;color:var(--muted)}.footer{text-align:center;color:var(--muted);padding:25px}
+@media(max-width:600px){body{font-size:16px}.card{padding:14px}.vocab-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.bit{width:145px}}
+@media print{header,nav,button,.no-print{display:none!important}body{background:white}.tab{display:block!important;page-break-after:always}.card{box-shadow:none;border:1px solid #ddd}.write-sheet{display:block!important}}
+</style>
+</head>
+<body>
+<header><div class="toprow"><div class="brand">🤖 Bit’s English Adventures</div><div class="stars">⭐ <span id="score">0</span></div></div>
+<nav id="nav">
+<button class="active" data-tab="start">🏁 Старт</button><button data-tab="bit">🤖 Бит</button>
+<button data-tab="things">🎒 Вещи</button><button data-tab="home">🏡 Дом</button><button data-tab="food">🍎 Еда</button>
+<button data-tab="actions">🏃 Действия</button><button data-tab="christmas">🎄 Christmas</button>
+<button data-tab="sounds">🔤 Звуки</button><button data-tab="reading">📖 Читаем</button><button data-tab="writing">✏️ Пишем</button><button data-tab="games">🎮 Игры</button><button data-tab="finish">🏠 Итог</button>
+</nav></header>
+<main class="wrap">
+<section class="tab active" id="start">
+<div class="card hero">
+<div style="font-size:30px">☀️ 🎈 🧸 ⭐</div><h1>Let’s learn English with Bit!</h1>
+<p>Большое путешествие по обычным английским словам. Рождество — только одно маленькое приключение среди других тем.</p>
+<div class="row"><label>Имя ученика: <input id="student" placeholder="Впиши имя"></label><label>Имя учителя: <input id="teacherName" placeholder="Впиши имя"></label></div>
+<p><span class="speech" id="hello">Hello! Are you ready?</span></p><button onclick="say('Hello! Are you ready?')">🔊 Послушать</button>
+</div>
+<div class="card"><h2>План на несколько занятий</h2>
+<div class="session"><b>Занятие 1 · 🎒 Things around me</b><br>Обычные предметы: book, pen, bag, pencil, toy. Цвета и фраза <i>It is a...</i></div>
+<div class="session"><b>Занятие 2 · 🏡 At home</b><br>Комнаты и вещи дома: room, bed, table, chair, door.</div>
+<div class="session"><b>Занятие 3 · 🍎 Food</b><br>Еда и напитки: apple, banana, bread, milk, water.</div>
+<div class="session"><b>Занятие 4 · 🏃 Actions</b><br>Действия: run, jump, walk, sit, stand, clap. Простые команды.</div>
+<div class="session"><b>Отдельная праздничная вкладка · 🎄 Christmas</b><br>Пять сезонных слов и песенка — по желанию, не вместо обычной лексики.</div>
+<div class="teacher">Не проходите всё за один раз. Одна тематическая вкладка — отдельное занятие на 15–25 минут. В начале следующего занятия можно быстро повторить 3–5 знакомых слов.</div>
+</div>
+<div class="card"><h2>Как заниматься</h2><ol><li>Послушать слово, повторить за Битом.</li><li>Показать предмет или картинку.</li><li>Сказать короткую фразу: <b>It is a book.</b></li><li>Поиграть в мини-задание.</li></ol></div>
+</section>
+
+<section class="tab" id="bit">
+<div class="card hero"><h1>Meet Bit! 🤖</h1>
+<svg class="bit" id="bitSvg" viewBox="0 0 200 224" aria-label="Робот Бит">
+<line x1="100" y1="40" x2="100" y2="14" stroke="#2E5E8C" stroke-width="5"/><circle class="ant" cx="100" cy="12" r="9" fill="#FF7F6B"/>
+<rect x="22" y="70" width="16" height="36" rx="7" fill="#2E5E8C"/><rect x="162" y="70" width="16" height="36" rx="7" fill="#2E5E8C"/>
+<rect id="head" x="36" y="38" width="128" height="96" rx="24" fill="#8FD3F4" stroke="#2E5E8C" stroke-width="5"/>
+<rect x="52" y="54" width="96" height="64" rx="15" fill="#1F3A5F"/>
+<ellipse class="eye" cx="80" cy="80" rx="9" ry="11" fill="#7CF5C8"/><ellipse class="eye" cx="120" cy="80" rx="9" ry="11" fill="#7CF5C8"/>
+<path id="mouth" d="M82 100 q18 14 36 0" stroke="#7CF5C8" stroke-width="5" fill="none" stroke-linecap="round"/>
+<rect x="86" y="134" width="28" height="10" fill="#2E5E8C"/>
+<rect id="body" x="52" y="142" width="96" height="66" rx="18" fill="#FFD25A" stroke="#2E5E8C" stroke-width="5"/>
+<circle cx="80" cy="168" r="8" fill="#FF7F6B"/><circle cx="100" cy="168" r="8" fill="#7BC67B"/><circle cx="120" cy="168" r="8" fill="#4A90E2"/>
+<rect x="74" y="185" width="52" height="8" rx="4" fill="#2E5E8C" opacity=".4"/>
+<rect x="28" y="150" width="24" height="12" rx="6" fill="#2E5E8C"/><rect x="148" y="150" width="24" height="12" rx="6" fill="#2E5E8C"/>
+</svg><div><span class="speech" id="bitSpeech">I am Bit. I am happy!</span></div><button onclick="say('I am Bit. I am happy!')">🔊 Say hello</button></div>
+<div class="card"><h2>Choose Bit’s colour</h2><div class="palette" id="palette"></div><h2>How does Bit feel?</h2><div class="moods" id="moods"></div><p class="hint">Спроси: <b>What colour is Bit?</b> — <b>Bit is blue.</b><br><b>How is Bit?</b> — <b>Bit is happy.</b></p><button onclick="say('What colour is Bit?')">🔊 What colour is Bit?</button> <button onclick="say('How is Bit?')">🔊 How is Bit?</button><button class="secondary" onclick="say(bitSentence())">🔊 Bit is...</button></div>
+</section>
+
+<section class="tab" id="things">
+<div class="card"><div class="session"><b>Занятие 1 · Things around me</b> — предметы, которые можно найти в комнате или школьном рюкзаке.</div><h1>🎒 Things around me</h1><p>Нажми на карточку, послушай и повтори. Слова — с транскрипцией IPA.</p>
+<div class="vocab-grid">
+<div class="vocab" onclick="say('book')"><span class="emoji">📘</span><span class="word">book</span><div class="ipa">/bʊk/</div><div class="meaning">книга</div></div>
+<div class="vocab" onclick="say('pen')"><span class="emoji">🖊️</span><span class="word">pen</span><div class="ipa">/pen/</div><div class="meaning">ручка</div></div>
+<div class="vocab" onclick="say('pencil')"><span class="emoji">✏️</span><span class="word">pencil</span><div class="ipa">/ˈpen.səl/</div><div class="meaning">карандаш</div></div>
+<div class="vocab" onclick="say('bag')"><span class="emoji">🎒</span><span class="word">bag</span><div class="ipa">/bæɡ/</div><div class="meaning">сумка, рюкзак</div></div>
+<div class="vocab" onclick="say('toy')"><span class="emoji">🧸</span><span class="word">toy</span><div class="ipa">/tɔɪ/</div><div class="meaning">игрушка</div></div>
+<div class="vocab" onclick="say('ball')"><span class="emoji">⚽</span><span class="word">ball</span><div class="ipa">/bɔːl/</div><div class="meaning">мяч</div></div>
+</div><div class="hint">Фраза дня: <b>It is a book.</b> — Это книга. Для ручки: <b>It is a pen.</b></div>
+</div>
+<div class="card gamebox"><h3>🔎 Find it! Найди предмет</h3><p id="thingQuestion">Find a book!</p><div class="choices" id="thingChoices"></div><p id="thingFeedback" aria-live="polite"></p><button class="secondary" onclick="newFind('things')">Новое задание</button></div>
+</section>
+
+<section class="tab" id="home">
+<div class="card"><div class="session"><b>Занятие 2 · At home</b> — вещи и предметы дома.</div><h1>🏡 At home</h1><p>Послушай слова и покажи похожие предметы вокруг себя.</p>
+<div class="vocab-grid">
+<div class="vocab" onclick="say('room')"><span class="emoji">🚪</span><span class="word">room</span><div class="ipa">/ruːm/</div><div class="meaning">комната</div></div>
+<div class="vocab" onclick="say('bed')"><span class="emoji">🛏️</span><span class="word">bed</span><div class="ipa">/bed/</div><div class="meaning">кровать</div></div>
+<div class="vocab" onclick="say('table')"><span class="emoji">🪑</span><span class="word">table</span><div class="ipa">/ˈteɪ.bəl/</div><div class="meaning">стол</div></div>
+<div class="vocab" onclick="say('chair')"><span class="emoji">🪑</span><span class="word">chair</span><div class="ipa">/tʃeər/</div><div class="meaning">стул</div></div>
+<div class="vocab" onclick="say('door')"><span class="emoji">🚪</span><span class="word">door</span><div class="ipa">/dɔːr/</div><div class="meaning">дверь</div></div>
+<div class="vocab" onclick="say('window')"><span class="emoji">🪟</span><span class="word">window</span><div class="ipa">/ˈwɪn.dəʊ/</div><div class="meaning">окно</div></div>
+</div><div class="hint">Фразы: <b>This is my room.</b> — Это моя комната. <b>Open the door.</b> — Открой дверь.</div></div>
+<div class="card gamebox"><h3>🏠 What is it?</h3><p id="homeQuestion">Find a bed!</p><div class="choices" id="homeChoices"></div><p id="homeFeedback" aria-live="polite"></p><button class="secondary" onclick="newFind('home')">Новое задание</button></div>
+</section>
+
+<section class="tab" id="food">
+<div class="card"><div class="session"><b>Занятие 3 · Food and drinks</b> — знакомая еда и напитки.</div><h1>🍎 Food and drinks</h1><p>Нажми, чтобы услышать слово. Можно отвечать на вопрос <b>Do you like...?</b></p>
+<div class="vocab-grid">
+<div class="vocab" onclick="say('apple')"><span class="emoji">🍎</span><span class="word">apple</span><div class="ipa">/ˈæp.əl/</div><div class="meaning">яблоко</div></div>
+<div class="vocab" onclick="say('banana')"><span class="emoji">🍌</span><span class="word">banana</span><div class="ipa">/bəˈnɑː.nə/</div><div class="meaning">банан</div></div>
+<div class="vocab" onclick="say('bread')"><span class="emoji">🍞</span><span class="word">bread</span><div class="ipa">/bred/</div><div class="meaning">хлеб</div></div>
+<div class="vocab" onclick="say('cheese')"><span class="emoji">🧀</span><span class="word">cheese</span><div class="ipa">/tʃiːz/</div><div class="meaning">сыр</div></div>
+<div class="vocab" onclick="say('milk')"><span class="emoji">🥛</span><span class="word">milk</span><div class="ipa">/mɪlk/</div><div class="meaning">молоко</div></div>
+<div class="vocab" onclick="say('water')"><span class="emoji">💧</span><span class="word">water</span><div class="ipa">/ˈwɔː.tər/</div><div class="meaning">вода</div></div>
+</div><div class="hint">Фразы: <b>I like apples.</b> — Я люблю яблоки. <b>I like milk.</b> — Я люблю молоко. Ответы: <b>Yes, I do.</b> / <b>No, I don’t.</b></div></div>
+<div class="card gamebox"><h3>🍽️ Choose the food</h3><p id="foodQuestion">Find an apple!</p><div class="choices" id="foodChoices"></div><p id="foodFeedback" aria-live="polite"></p><button class="secondary" onclick="newFind('food')">Новое задание</button></div>
+</section>
+
+<section class="tab" id="actions">
+<div class="card"><div class="session"><b>Занятие 4 · Actions</b> — слова-действия и команды. Можно двигаться вместе с Битом.</div><h1>🏃 Let’s move!</h1>
+<div class="vocab-grid">
+<div class="vocab" onclick="say('run')"><span class="emoji">🏃</span><span class="word">run</span><div class="ipa">/rʌn/</div><div class="meaning">бежать</div></div>
+<div class="vocab" onclick="say('jump')"><span class="emoji">🤸</span><span class="word">jump</span><div class="ipa">/dʒʌmp/</div><div class="meaning">прыгать</div></div>
+<div class="vocab" onclick="say('walk')"><span class="emoji">🚶</span><span class="word">walk</span><div class="ipa">/wɔːk/</div><div class="meaning">идти пешком</div></div>
+<div class="vocab" onclick="say('sit')"><span class="emoji">🪑</span><span class="word">sit</span><div class="ipa">/sɪt/</div><div class="meaning">сидеть</div></div>
+<div class="vocab" onclick="say('stand')"><span class="emoji">🧍</span><span class="word">stand</span><div class="ipa">/stænd/</div><div class="meaning">стоять</div></div>
+<div class="vocab" onclick="say('clap')"><span class="emoji">👏</span><span class="word">clap</span><div class="ipa">/klæp/</div><div class="meaning">хлопать</div></div>
+</div><div class="hint">Команды: <b>Stand up!</b> — Встань! <b>Sit down!</b> — Сядь! <b>Jump!</b> — Прыгай! <b>Clap your hands!</b> — Похлопай!</div></div>
+<div class="card gamebox"><h3>🎲 Bit says...</h3><p id="actionTask" class="bigword">Jump!</p><button onclick="nextAction()">Следующая команда</button><button class="secondary" onclick="say(document.getElementById('actionTask').textContent)">🔊 Повторить</button></div>
+</section>
+
+<section class="tab" id="christmas">
+<div class="card"><div class="session"><b>Дополнительная тема · Christmas</b> — одна праздничная вкладка. Её можно оставить на декабрь или использовать как отдельное тематическое занятие.</div><h1>🎄 Christmas words</h1><p>Нажми на карточку, послушай и повтори.</p>
+<div class="vocab-grid">
+<div class="vocab" onclick="say('star')"><span class="emoji">⭐</span><span class="word">star</span><div class="ipa">/stɑːr/</div><div class="meaning">звезда</div></div>
+<div class="vocab" onclick="say('tree')"><span class="emoji">🎄</span><span class="word">tree</span><div class="ipa">/triː/</div><div class="meaning">ёлка, дерево</div></div>
+<div class="vocab" onclick="say('gift')"><span class="emoji">🎁</span><span class="word">gift</span><div class="ipa">/ɡɪft/</div><div class="meaning">подарок</div></div>
+<div class="vocab" onclick="say('snowman')"><span class="emoji">☃️</span><span class="word">snowman</span><div class="ipa">/ˈsnəʊ.mæn/</div><div class="meaning">снеговик</div></div>
+<div class="vocab" onclick="say('Santa')"><span class="emoji">🎅</span><span class="word">Santa</span><div class="ipa">/ˈsæn.tə/</div><div class="meaning">Санта</div></div>
+</div><div class="hint">Фразы: <b>It’s a star.</b> / <b>It’s a gift.</b></div>
+<div class="links"><p>🎵 <a href="https://supersimple.com/song/we-wish-you-a-merry-christmas/" target="_blank" rel="noopener">We Wish You a Merry Christmas — Super Simple Songs</a></p><p>🎵 <a href="https://learnenglishkids.britishcouncil.org/listen-watch/songs/busy-elf" target="_blank" rel="noopener">The Busy Elf — British Council</a></p><p>🧩 <a href="https://learnenglishkids.britishcouncil.org/grammar-vocabulary/word-games/christmas-1" target="_blank" rel="noopener">Christmas 1 — game</a></p></div></div>
+</section>
+
+<section class="tab" id="sounds">
+<div class="card"><h1>🔤 Letter sounds</h1><p>Повторяем звуки букв, а не только их названия. Эти звуки пригодятся для первых попыток чтения.</p>
+<div class="vocab-grid">
+<div class="vocab" onclick="say('ssss')"><span class="letter">S s</span><div class="ipa">/s/</div><div class="meaning">snake 🐍</div></div>
+<div class="vocab" onclick="say('a, apple')"><span class="letter">A a</span><div class="ipa">/æ/</div><div class="meaning">apple 🍎</div></div>
+<div class="vocab" onclick="say('t')"><span class="letter">T t</span><div class="ipa">/t/</div><div class="meaning">tap 👆</div></div>
+<div class="vocab" onclick="say('p')"><span class="letter">P p</span><div class="ipa">/p/</div><div class="meaning">pig 🐷</div></div>
+<div class="vocab" onclick="say('i, insect')"><span class="letter">I i</span><div class="ipa">/ɪ/</div><div class="meaning">insect 🐞</div></div>
+<div class="vocab" onclick="say('n')"><span class="letter">N n</span><div class="ipa">/n/</div><div class="meaning">nose 👃</div></div>
+</div><div class="teacher">Произносим чистые согласные, не добавляя «ы» в конце: /s/, /t/, /p/, /n/. Не нужно торопиться — сначала узнаём звук на слух.</div>
+<div class="gamebox"><h3>🧠 Which letter?</h3><p id="soundPrompt">Find the letter S.</p><div class="choices" id="soundChoices"></div><p id="soundFeedback"></p><button class="secondary" onclick="newSound()">Новое задание</button></div>
+</div></section>
+
+<section class="tab" id="reading">
+<div class="card"><h1>📖 First reading</h1><p>Соединяем звуки слева направо. Один палец — один звук, затем плавно «склеиваем» их.</p>
+<div class="gamebox"><div class="bigword" id="readWord">sat</div><p id="readSounds">/s/ — /æ/ — /t/</p><button onclick="say('s, a, t')">🔊 Звуки по очереди</button><button class="secondary" onclick="say(document.getElementById('readWord').textContent)">🔊 Слово целиком</button><button onclick="nextRead()">Следующее слово</button></div>
+<div class="wordtiles"><span class="letter">sat</span><span class="letter">sit</span><span class="letter">pin</span><span class="letter">tin</span><span class="letter">tap</span><span class="letter">nap</span></div>
+<div class="teacher">Для начала достаточно одного-двух слов: например, sat и sit. Если трудно, вернитесь к отдельным звукам. Не требуйте заучивать слово целиком.</div>
+<div class="links"><a href="https://www.teachyourmonster.org/teach-your-monster-to-read/" target="_blank" rel="noopener">Teach Your Monster to Read — First Steps</a></div></div>
+</section>
+
+<section class="tab" id="writing">
+<div class="card"><h1>✏️ Let’s write!</h1><p>Сначала обводим букву пальцем в воздухе, затем карандашом на бумаге. За раз выбираем 2–3 буквы.</p>
+<div class="row"><span class="letter">S s</span><span class="letter">A a</span><span class="letter">T t</span><span class="letter">P p</span><span class="letter">I i</span><span class="letter">N n</span></div>
+<div class="row no-print"><button onclick="window.print()">🖨 Распечатать прописи</button><button class="secondary" onclick="say('Start at the top. Follow the line.')">🔊 Инструкция</button></div>
+<div class="write-sheet"><h2>Trace the letters</h2><div style="font-size:70px;letter-spacing:18px;color:#b8c9d3;text-align:center;line-height:1.7">S s　A a　T t<br>P p　I i　N n</div><h2>Trace the words</h2><div style="font-size:44px;letter-spacing:18px;color:#b8c9d3;text-align:center">sat　sit　pin</div></div>
+<div class="links"><p><a href="https://www.letterschool.com/en/alphabet-tracing-worksheets" target="_blank" rel="noopener">LetterSchool — printable alphabet tracing worksheets</a></p></div>
+</div></section>
+
+<section class="tab" id="games">
+<div class="card"><h1>🎮 Games & songs</h1><p>Выбирай игру в соответствии с темой занятия. Необязательно открывать все ссылки за один раз.</p>
+<div class="links"><p>🔤 <a href="https://www.teachyourmonster.org/teach-your-monster-to-read/" target="_blank" rel="noopener">Teach Your Monster to Read</a> — первые звуки и чтение.</p><p>🎵 <a href="https://www.youtube.com/results?search_query=Jack+Hartmann+Learning+Letter+Sounds" target="_blank" rel="noopener">Jack Hartmann — Learning Letter Sounds</a>.</p><p>🎄 <a href="https://learnenglishkids.britishcouncil.org/grammar-vocabulary/word-games/christmas-1" target="_blank" rel="noopener">British Council — Christmas 1</a> — только для праздничной темы.</p></div>
+</div></section>
+
+<section class="tab" id="finish">
+<div class="card"><h1>🏠 Great job!</h1><p>Отметь, что получилось сегодня. Можно возвращаться к этой вкладке после каждого занятия.</p>
+<div class="checklist">
+<label><input type="checkbox"> Я повторил слова про предметы.</label><label><input type="checkbox"> Я повторил слова про дом.</label><label><input type="checkbox"> Я повторил слова про еду.</label><label><input type="checkbox"> Я понял команды-действия.</label><label><input type="checkbox"> Я попробовал соединять звуки.</label><label><input type="checkbox"> Я обвёл несколько букв.</label>
+</div><div class="hint">Похвали за старание, а не за количество выученных слов. Лучше уверенно знать несколько слов, чем быстро пройти все карточки.</div>
+<h3>Заметки учителя</h3><textarea id="notes" rows="4" style="width:100%;border:2px solid #d9e9ef;border-radius:12px;padding:10px;font:inherit" placeholder="Какие слова получились? Что повторить в следующий раз?"></textarea><button onclick="copyNotes()">Скопировать заметки</button><p id="copyStatus" class="small"></p>
+</div></section>
+<div class="footer">Made for little English explorers 💙</div>
+</main>
+<script>
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+let score=0, colour='#8FD3F4', mood='happy',readIndex=0;
+function say(t){if(!('speechSynthesis'in window))return;speechSynthesis.cancel();let u=new SpeechSynthesisUtterance(t);u.lang='en-GB';u.rate=.78;speechSynthesis.speak(u)}
+function addStar(){score++;$('#score').textContent=score}
+function showTab(id){$$('.tab').forEach(x=>x.classList.toggle('active',x.id===id));$$('#nav button').forEach(x=>x.classList.toggle('active',x.dataset.tab===id));window.scrollTo({top:0,behavior:'smooth'})}
+$$('#nav button').forEach(b=>b.addEventListener('click',()=>showTab(b.dataset.tab)));
+const colours=[['Sky blue','#8FD3F4'],['Dark blue','#3976B9'],['Red','#E65B54'],['Yellow','#FFD25A'],['Green','#83C98B'],['Purple','#A88BD4'],['Pink','#F2A9C7']];
+const moods={happy:'😊',sad:'😢',tired:'😴',excited:'🤩',angry:'😠'};
+function bitSentence(){return 'Bit is '+colourName()+ ' and '+mood+'.'}
+function colourName(){return (colours.find(c=>c[1]===colour)||colours[0])[0].toLowerCase()}
+function updateBit(){ $('#head').setAttribute('fill',colour);$('#body').setAttribute('fill',colour);$('#bitSpeech').textContent=bitSentence();$('#bitSpeech').dataset.text=bitSentence(); }
+colours.forEach(([n,c])=>{let b=document.createElement('button');b.className='swatch'+(c===colour?' sel':'');b.style.background=c;b.title=n;b.setAttribute('aria-label',n);b.onclick=()=>{colour=c;$$('.swatch').forEach(x=>x.classList.remove('sel'));b.classList.add('sel');updateBit();say('Bit is '+n.toLowerCase())};$('#palette').append(b)});
+Object.entries(moods).forEach(([m,e])=>{let b=document.createElement('button');b.className='mood'+(m===mood?' sel':'');b.textContent=e;b.title=m;b.onclick=()=>{mood=m;$$('.mood').forEach(x=>x.classList.remove('sel'));b.classList.add('sel');$('#mouth').setAttribute('d',m==='sad'?'M82 108 Q100 88 118 108':m==='angry'?'M82 108 L118 108':'M82 100 q18 14 36 0');updateBit();say('Bit is '+m)};$('#moods').append(b)});
+updateBit();
+const banks={
+things:[['book','📘'],['pen','🖊️'],['pencil','✏️'],['bag','🎒'],['toy','🧸'],['ball','⚽']],
+home:[['room','🚪'],['bed','🛏️'],['table','🪑'],['chair','🪑'],['door','🚪'],['window','🪟']],
+food:[['apple','🍎'],['banana','🍌'],['bread','🍞'],['cheese','🧀'],['milk','🥛'],['water','💧']]
+};
+function newFind(kind){let bank=banks[kind],correct=bank[Math.floor(Math.random()*bank.length)],opts=[correct];while(opts.length<3){let x=bank[Math.floor(Math.random()*bank.length)];if(!opts.includes(x))opts.push(x)}opts.sort(()=>Math.random()-.5);$('#'+kind+'Question').textContent='Find '+(kind==='food'?'an ':'a ')+correct[0]+'!';$('#'+kind+'Feedback').textContent='';let box=$('#'+kind+'Choices');box.innerHTML='';opts.forEach(x=>{let b=document.createElement('button');b.className='choice';b.innerHTML='<span style="font-size:28px">'+x[1]+'</span><br>'+x[0];b.onclick=()=>{if(x===correct){$('#'+kind+'Feedback').textContent='Yes! Well done! ⭐';say('Yes! '+x[0]);addStar()}else{$('#'+kind+'Feedback').textContent='Try again!';say('Try again')}};box.append(b)})}
+['things','home','food'].forEach(newFind);
+const actionWords=['Jump!','Run!','Walk!','Sit down!','Stand up!','Clap your hands!'];function nextAction(){let w=actionWords[Math.floor(Math.random()*actionWords.length)];$('#actionTask').textContent=w;say(w)}
+const soundLetters=['S','A','T','P','I','N'];function newSound(){let c=soundLetters[Math.floor(Math.random()*soundLetters.length)],opts=[c];while(opts.length<3){let x=soundLetters[Math.floor(Math.random()*soundLetters.length)];if(!opts.includes(x))opts.push(x)}opts.sort(()=>Math.random()-.5);$('#soundPrompt').textContent='Find the letter '+c+'.';$('#soundFeedback').textContent='';let box=$('#soundChoices');box.innerHTML='';opts.forEach(x=>{let b=document.createElement('button');b.className='choice';b.style.fontSize='28px';b.textContent=x;b.onclick=()=>{if(x===c){$('#soundFeedback').textContent='That’s right! ⭐';say('That is '+c);addStar()}else{$('#soundFeedback').textContent='Try again!';say('Try again')}};box.append(b)})}newSound();
+const reads=[['sat','/s/ — /æ/ — /t/'],['sit','/s/ — /ɪ/ — /t/'],['pin','/p/ — /ɪ/ — /n/'],['tin','/t/ — /ɪ/ — /n/'],['tap','/t/ — /æ/ — /p/'],['nap','/n/ — /æ/ — /p/']];function nextRead(){readIndex=(readIndex+1)%reads.length;$('#readWord').textContent=reads[readIndex][0];$('#readSounds').textContent=reads[readIndex][1]}
+function copyNotes(){let t='Ученик: '+($('#student').value||'—')+'\\nУчитель: '+($('#teacherName').value||'—')+'\\n'+($('#notes').value||'');if(navigator.clipboard){navigator.clipboard.writeText(t).then(()=>$('#copyStatus').textContent='Скопировано!')}else $('#copyStatus').textContent='Выдели заметки и скопируй вручную.'}
+</script>
+</body></html>
