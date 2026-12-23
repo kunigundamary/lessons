@@ -74,8 +74,8 @@ q("How many presents are under the tree?","Three","Two|Four","Three presents —
 q("What has Foxy got in the big box?","A red ball","A gold star|A toy cat","Foxy opens a big box. There is a red ball in it.")
 q("Where does Tim find the star?","Behind the sofa","In the box|Under the tree","There здесь означает behind the sofa — за диваном.")
 order("Поздравь друзей с Рождеством и Новым годом!","Merry Christmas and a Happy New Year!","Happy New Year! — С Новым годом!")
-const key='foxyWinter1',all=Q.map((_,i)=>i);
-let ids=all,i=0,errors=[],past=[],saved,storage=true,chosen=[];
+const key='foxyWinter1',quizIndices=Q.map((_,i)=>i);
+let ids=quizIndices,i=0,errors=[],past=[],saved,storage=true,chosen=[];
 try{const data=JSON.parse(localStorage.getItem(key)||'{}');past=data.past||[];saved=data.saved}catch{storage=false}
 function save(){try{localStorage.setItem(key,JSON.stringify({past,saved}))}catch{storage=false}historyList()}
 function historyList(){$('history').innerHTML=(!storage?'Сохранение недоступно. ':'')+(past.length?'<ol>'+past.map(r=>'<li>'+new Date(r.date).toLocaleString('ru-RU')+' · '+(r.retry?'Повторение':'Тест')+' · '+r.n+' / '+r.total+'</li>').join('')+'</ol><button onclick="clearPast()">Очистить результаты</button>':'Здесь появятся результаты после прохождения.')}
@@ -83,9 +83,9 @@ function clearPast(){if(confirm('Удалить историю результа�
 function lights(n){$("star").style.opacity=n===8?1:0;$('bulbs').innerHTML=rounds.map((r,j)=>{let x=85+j*90,y=8+184*x/800*(1-x/800);return '<circle cx="'+x+'" cy="'+y+'" r="8" stroke="#fff9" fill="'+(j<n?'#ffdc63" class="light':'#517588')+'"/>'}).join('')}
 function view(html,n,score){if(window.speechSynthesis) speechSynthesis.cancel();lights(n);$('score').textContent=score;app.innerHTML=html;window.scrollTo(0,0)}
 function btn(t,fn){return '<button class="go" onclick="'+fn+'">'+t+'</button>'}
-function start(list){ids=list.slice();i=0;errors=[];show()}
+function beginQuiz(list){ids=list.slice();i=0;errors=[];show()}
 function resume(){({ids,i,errors}=saved);if(saved.answered){i--;next()}else show()}
-function home(){view('<p class="tag">CHRISTMAS & NEW YEAR</p><h1>Frosya’s Christmas Quest</h1><p>Фрося, с ёлки пропала золотая звезда! Помоги Фоксику и Тиму её найти. За каждый раунд на гирлянде зажжётся огонёк.</p><div class="row">'+(saved?btn('Продолжить →','resume()')+'<button onclick="if(confirm(\'Начать заново?\'))start(all)">Начать заново</button>':btn('Начать приключение →','start(all)'))+'</div><small>8 раундов · 40 заданий · без таймера</small><details><summary>Что будем повторять?</summary><ol>'+rounds.map(r=>'<li>'+r[0]+' — '+r[1]+'</li>').join('')+'</ol>Устные задания выполняй вместе с учителем. Они не влияют на баллы.</details>',saved?Math.floor(8*saved.i/saved.ids.length):0,'English • Winter edition')}
+function quizHome(){view('<p class="tag">CHRISTMAS & NEW YEAR</p><h1>Frosya’s Christmas Quest</h1><p>Фрося, с ёлки пропала золотая звезда! Помоги Фоксику и Тиму её найти. За каждый раунд на гирлянде зажжётся огонёк.</p><div class="row">'+(saved?btn('Продолжить →','resume()')+'<button onclick="if(confirm(\'Начать заново?\'))beginQuiz(quizIndices)">Начать заново</button>':btn('Начать приключение →','beginQuiz(quizIndices)'))+'</div><small>8 раундов · 40 заданий · без таймера</small><details><summary>Что будем повторять?</summary><ol>'+rounds.map(r=>'<li>'+r[0]+' — '+r[1]+'</li>').join('')+'</ol>Устные задания выполняй вместе с учителем. Они не влияют на баллы.</details>',saved?Math.floor(8*saved.i/saved.ids.length):0,'English • Winter edition')}
 function shuffle(a){for(let k=a.length-1;k;k--){let j=Math.floor(Math.random()*(k+1));[a[k],a[j]]=[a[j],a[k]]}return a}
 function say(t){try{speechSynthesis.cancel();let u=new SpeechSynthesisUtterance(t);u.lang='en-GB';u.rate=.82;speechSynthesis.speak(u)}catch{}}
 function audio(fn){return window.speechSynthesis?'<button aria-label="Послушать" onclick="say('+fn+')">🔊 Послушать</button>':''}
@@ -95,7 +95,7 @@ function show(){
  let opts=a.words?shuffle(a.words.map((w,j)=>j)):shuffle([a.a,...a.o]);
  if(a.words&&opts.every((x,j)=>x===j))opts.reverse();
  let body=a.type?'<form id="write"><div class="row"><input id="field" placeholder="Напиши по-английски" aria-label="Ответ" autocomplete="off" spellcheck="false" required maxlength="30"><button class="go">Проверить</button></div></form>':(a.words?'<small>Нажимай на слова по порядку</small><div class="answer" id="sentence">…</div>':'')+'<div id="choices" class="'+(a.words?'row':'grid')+'">'+opts.map(x=>'<button>'+(a.words?a.words[x]:x)+'</button>').join('')+'</div>'+(a.words?'<div class="row"><button id="undo" disabled>↶ Отменить</button><button class="go" id="check" disabled>Проверить</button></div>':'');
- view('<div class="tag">'+(retry?'Повторение':(r+1)+' / 8')+' · '+rounds[r][0]+'</div><div class="strip">'+Array.from({length:retry?ids.length:5},(_,j)=>'<i class="'+(j<(retry?i:k%5)?'done':j===(retry?i:k%5)?'here':'')+'"></i>').join('')+'</div>'+(r===7&&k!==39?'<div class="note story">'+story+' '+audio('story')+'</div>':'')+(a.v?'<div class="pic">'+a.v+'</div>':'')+'<h2>'+a.p+'</h2><div id="task">'+body+'</div><div id="feedback" aria-live="polite"></div><details><summary>Пауза</summary><button onclick="home()">На главную</button></details>',retry?Math.floor(8*i/ids.length):r,'№ '+(i+1)+' / '+ids.length+'　★ '+(i-errors.length));
+ view('<div class="tag">'+(retry?'Повторение':(r+1)+' / 8')+' · '+rounds[r][0]+'</div><div class="strip">'+Array.from({length:retry?ids.length:5},(_,j)=>'<i class="'+(j<(retry?i:k%5)?'done':j===(retry?i:k%5)?'here':'')+'"></i>').join('')+'</div>'+(r===7&&k!==39?'<div class="note story">'+story+' '+audio('story')+'</div>':'')+(a.v?'<div class="pic">'+a.v+'</div>':'')+'<h2>'+a.p+'</h2><div id="task">'+body+'</div><div id="feedback" aria-live="polite"></div><details><summary>Пауза</summary><button onclick="quizHome()">На главную</button></details>',retry?Math.floor(8*i/ids.length):r,'№ '+(i+1)+' / '+ids.length+'　★ '+(i-errors.length));
  if(a.type){$('write').onsubmit=e=>{e.preventDefault();let t=$('field').value.trim().toLowerCase();if(t)answer(t)};return}
  function update(){$('sentence').textContent=chosen.map(b=>b.textContent).join(' ')||'…';$('undo').disabled=!chosen.length;$('check').disabled=chosen.length!==opts.length}
  for(let b of $('choices').children)b.onclick=()=>{if(a.words){chosen.push(b);b.disabled=true;update()}else answer(b.textContent)};
@@ -117,7 +117,7 @@ function finish(){
  let n=i-errors.length,retry=ids.length!==40;
  past.unshift({date:Date.now(),n,total:i,retry});past=past.slice(0,30);saved=null;save();
  let stats=rounds.map((r,j)=>{let count=ids.filter(x=>Math.floor(x/5)===j).length;return count?'<li>'+r[0]+' <b>'+(count-errors.filter(x=>Math.floor(x/5)===j).length)+' / '+count+'</b></li>':''}).join('');
- view('<div class="tag">MERRY CHRISTMAS, FROSYA!</div><h1>'+(!errors.length?'Perfect!':'Well done!')+'</h1><div class="big">'+n+' / '+i+'</div><p>'+Math.round(n/i*100)+'% верных ответов</p><div class="row">'+(errors.length?btn('Повторить ошибки ('+errors.length+')','start(errors)'):'')+'<button onclick="start(all)">Пройти весь тест заново</button></div><details open><summary>Результаты по темам</summary><ol>'+stats+'</ol></details>'+(errors.length?'<details><summary>Разбор ошибок</summary><ol>'+errors.map(x=>'<li>'+Q[x].p+' → <b>'+Q[x].a+'</b><br>'+Q[x].h+'</li>').join('')+'</ol></details>':''),8,'★ '+n)
+ view('<div class="tag">MERRY CHRISTMAS, FROSYA!</div><h1>'+(!errors.length?'Perfect!':'Well done!')+'</h1><div class="big">'+n+' / '+i+'</div><p>'+Math.round(n/i*100)+'% верных ответов</p><div class="row">'+(errors.length?btn('Повторить ошибки ('+errors.length+')','beginQuiz(errors)'):'')+'<button onclick="beginQuiz(quizIndices)">Пройти весь тест заново</button></div><details open><summary>Результаты по темам</summary><ol>'+stats+'</ol></details>'+(errors.length?'<details><summary>Разбор ошибок</summary><ol>'+errors.map(x=>'<li>'+Q[x].p+' → <b>'+Q[x].a+'</b><br>'+Q[x].h+'</li>').join('')+'</ol></details>':''),8,'★ '+n)
 }
-historyList();home()
+historyList();quizHome()
 </script></html>
