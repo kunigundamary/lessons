@@ -1,0 +1,123 @@
+<!doctype html><html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Frosya’s Christmas Quest • Foxy & Tim</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#e6f2f2;color:#153851;font:17px/1.45 "Trebuchet MS",Arial,sans-serif}main{max-width:850px;margin:auto;padding:18px}header{display:flex;align-items:center;justify-content:space-between;font-weight:bold;font-size:15px;margin-bottom:14px}header b{color:#087265;letter-spacing:2px}section{background:#fffdf7;border-radius:26px;overflow:hidden;box-shadow:0 10px 35px #13395714}svg{display:block;width:100%}article{padding:24px 6%;text-align:center}h1,h2,p{margin:0 0 14px}h1{font: bold clamp(29px,5vw,44px) Georgia;color:#15445a}h2{font-size:clamp(22px,4vw,30px);line-height:1.24}small,summary{color:#456479;font-size:15px}button,input{font:inherit;color:inherit;border-radius:15px;font-weight:bold;padding:13px 18px;border:2px solid #ccdfdf;background:white;max-width:100%}button,summary{cursor:pointer}button:enabled:hover{background:#def4f0;border-color:#118877;color:#144453}button:disabled{cursor:default;opacity:.52}button:focus-visible{outline:3px solid #ee9833}.go{background:#006c60;color:white;border-color:#006c60;padding-inline:28px}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(190px,100%),1fr));gap:10px}.row{display:flex;gap:9px;justify-content:center;flex-wrap:wrap;align-items:center;margin:14px auto}.tag{font-weight:bold;color:#a33b35;font-size:15px;letter-spacing:1px}.strip{display:flex;gap:5px;margin:12px auto 18px}.strip i{height:7px;flex:1;background:#dee9ea;border-radius:9px}.strip .done{background:#119585}.strip .here{background:#e99b39}.note,.answer{background:#e6f4ef;border-radius:15px;padding:14px;margin:15px auto}.oops{background:#ffebde}.answer{font-size:21px;font-weight:bold;min-height:60px;border:2px dashed #9acdc1}.good:disabled,.bad:disabled{opacity:1;background:#d9f5e3;border-color:#209566}.bad:disabled{background:#ffe4dc;border-color:#c95c45}details{text-align:left;margin:18px 4px}summary{font-weight:bold}li{margin-bottom:7px}.big{font:bold 47px Georgia;color:#087265}.pic{font-size:38px;line-height:1.3;margin-bottom:12px}.story{text-align:left;font-size:19px}.light{filter:drop-shadow(0 0 6px #ffd363)}@media(max-width:550px){main{padding:10px}article{padding:17px 14px}header{font-size:13px}button{padding:11px 13px}.pic{font-size:30px}.story{font-size:17px}}
+</style>
+<main><header><b>FOXY & TIM</b><span id="score"></span></header><section>
+<svg viewBox="0 0 800 190" role="img" aria-label="Фоксик и Тим у ёлки. За каждый раунд на гирлянде загорается огонёк.">
+<defs><linearGradient id="sky" x2="0" y2="1"><stop stop-color="#102f50"/><stop offset="1" stop-color="#417990"/></linearGradient>
+<g id="pine"><path fill="#175963" d="M0 0l-24 46h10l-24 37h76L14 46h10Z"/><path fill="#daeef2" d="M0 0l-17 33 15-7 10 6 9 1Z"/></g></defs>
+<path fill="url(#sky)" d="M0 0H800V190H0Z"/><circle cx="635" cy="52" r="31" fill="#ffefbd"/><g id="snow"></g>
+<path fill="#b3d6e2" d="M0 107Q180 73 400 142Q660 61 800 95V190H0"/>
+<g id="forest"></g><path fill="#f0fafb" d="M0 149Q180 120 420 158T800 129V190H0"/>
+<g transform="translate(111 75)"><path fill="#b65142" d="M0 36L43 0 86 36V83H0Z"/><path d="M-6 38L43 -4 92 38" stroke="white" stroke-width="10" stroke-linecap="round" fill="none"/><path fill="#ffce64" d="M12 44h22v22H12zm40 0h22v22H52z"/><path stroke="#a74832" stroke-width="3" d="M23 44v22m40-22v22M12 55h62"/></g>
+<g transform="translate(456 22) scale(1.75)"><use href="#pine"/><path d="M-20 40Q0 52 20 40M-28 64Q0 78 28 64" fill="none" stroke="#ffcf78" stroke-width="3"/><text id="star" y="8" x="-11" font-size="25" fill="#ffdd82">★</text><path fill="#db5042" d="M-32 71h24v20h-24Z"/><path stroke="#ffdc82" stroke-width="4" d="M-20 71v20m-12-13h24"/></g>
+<g transform="translate(327 116)"><path fill="#ee7f36" d="M-23 49Q-91 60 -73 6Q-59 29 -19 24L0 4Q25 17 25 52H-24Z"/><path fill="#fff3db" d="M-73 6Q-82 32 -63 44L-54 21Z"/><path fill="#ce3848" d="M-26 18h52v12h-52zm35 5h12v28H9Z"/><path fill="#f58b3c" d="M-41-51L-16-34Q0-39 16-34L41-51 38-6Q36 16 0 22Q-36 16-38-6Z"/><path fill="#fff4db" d="M-38-9Q-16-9 0 8Q16-9 38-9Q38 15 0 22Q-38 15-38-9"/><g fill="#172f42"><circle cx="-17" cy="-11" r="4"/><circle cx="17" cy="-11" r="4"/><ellipse cy="6" rx="6" ry="4"/></g></g>
+<g transform="translate(556 138)"><path d="M9 23Q43 33 38 3" stroke="#5a637b" stroke-width="8" fill="none" stroke-linecap="round"/><path fill="#59647a" d="M-16 32V14Q-29 10-22-27L-9-17H9L22-27Q29 10 16 14V32Z"/><path d="M-16 14H16" stroke="#ffbc45" stroke-width="7"/><path stroke="white" fill="none" stroke-width="3" d="M-15-2q5 6 10 0m10 0q5 6 10 0"/></g>
+<path d="M0 0Q400 92 800 0" stroke="#061c32" stroke-width="3" fill="none"/><g id="bulbs"></g></svg>
+<article id="app"></article></section><details><summary>Мои результаты на этом устройстве</summary><div id="history"></div></details></main>
+<script>
+const $=id=>document.getElementById(id),app=$('app');
+for(let i=0;i<77;i++)$('snow').innerHTML+='<circle fill="#fff" cx="'+(i*143%800)+'" cy="'+(i*i*19%143)+'" r="'+(1+i%3*.6)+'"/>';
+for(let x of [15,64,225,265,589,677,744,790])$('forest').innerHTML+='<use href="#pine" transform="translate('+x+' '+(51+x%38)+') scale('+(x%3*.16+.77)+')"/>';
+const story="It’s New Year’s Eve. Foxy and Tim are in the living room. There are three presents under the tree. Foxy opens a big box. There is a red ball in it. Tim plays with the ball. Oh no! The ball rolls behind the sofa. Tim finds a little gold star there. Now the star is on the tree!";
+const rounds=[
+["Hello, Foxy!","Познакомься с гостями","Introduce yourself. Say your name, age and favourite colour.", "My name is … I’m … My favourite colour is …"],
+["A snowman","Слепи снеговика","Touch your nose. Show me your hands. What can you do?","I can …, but I can’t …"],
+["Party time","Отправь приглашения","When is your birthday? Invite Foxy to your party.","My birthday is in … Come to my party!"],
+["Christmas kitchen","Приготовь угощение","What do you need to make pancakes?","I need flour, … and …"],
+["Where’s Tim?","Найди Тима в доме","Where is your favourite toy? What is next to your bed?","My … is … There is a … next to my bed."],
+["Little helpers","Подготовь дом к празднику","What do you usually do at home? What do you never do?","I usually … I never …"],
+["Foxy’s interview","Задай вопросы Фоксику","Ask Foxy about food and chores.","Do you like …? Do you often …?"],
+["The missing star","Узнай, кто нашёл звезду","Tell the story. Then wish Foxy a happy New Year!","Foxy opens … Tim finds … Happy New Year!"]];
+const Q=[];
+function q(p,a,o,h,v=''){Q.push({p,a,o:o?o.split('|'):[],h,v})}
+function order(p,a,h){q(p,a,'',h);Q.at(-1).words=a.split(' ')}
+function type(p,a,h,v){q(p,a,'',h,v);Q.at(-1).type=true}
+q("Hi! What’s your name?","I’m Foxy.","I’m fine, thanks.|I’m nine.","What’s your name? — Как тебя зовут?","👋")
+q("How old are you?","I’m nine.","I’m fine.|It’s red.","How old — сколько лет.","🎂")
+q("Tim and I are friends. ___ are happy.","We","He|They","Тим и я — это мы.")
+q("These are my guests. They ___ here!","are","am|is","I am, he is, they are.","🥳")
+order("Я люблю красные шары.","I like red balloons.","Цвет ставим перед названием предмета.")
+q("I can see with my ___.","eyes","ears|teeth","Eyes /aɪz/ — глаза.","⛄")
+type("Как по-английски «нос»?","nose","Nose /nəʊz/ — нос.","🥕")
+q("Put your mittens on your ___.","hands","ears|hair","Hands /hændz/ — руки. Mittens — варежки.","🧤")
+q("Can you jump? Ответь «да».","Yes, I can.","Yes, I do.|No, I can’t.","Если вопрос начинается с Can, в коротком ответе тоже будет can.")
+order("Снеговик не умеет плавать.","The snowman can’t swim.","После can’t ставим глагол без to.")
+q("Which number is forty?","40","14|4","Forty /ˈfɔːti/ — сорок. Fourteen — четырнадцать.","🔢")
+type("Напиши число 15 словом.","fifteen","Fifteen /ˌfɪfˈtiːn/ — пятнадцать.")
+q("October, November, ___","December","January|September","December /dɪˈsembə/ — декабрь.")
+q("Our party is on the ___ of December. (25th)","twenty-fifth","twenty-five|twelfth","В датах используем порядковые числительные. Five → fifth.")
+order("Пригласи Тима на день рождения.","Come to my birthday party!","Come to my birthday party! — Приходи ко мне на день рождения!")
+q("Для блинов нужна мука. Выбери слово.","flour","flower|butter","Flour и flower звучат одинаково. Flour — мука, flower — цветок.","🥞")
+q("___ the milk into the bowl.","Pour","Bake|Cut","Pour /pɔː/ — налить.","🥛")
+q("Mix the eggs and sugar with a ___.","spoon","fridge|carpet","A spoon /spuːn/ — ложка.","🥚")
+order("Мы печём торт в духовке.","We bake a cake in the oven.","Bake — печь, an oven /ˈʌvən/ — духовка.")
+q("I’ve got milk and flour. What else do I need for Foxy’s pancakes?","An egg","An apple|A sweet","По рецепту Фоксика для блинов нужны молоко, мука и яйцо.","🥞 = 🥛 + 🌾 + ❓")
+q("Tim is next to the fridge and the cooker. Where is he?","In the kitchen","In the bathroom|In the garden","A fridge — холодильник, a cooker — плита.")
+q("There ___ two pillows on the bed.","are","is|am","Две подушки — множественное число. There are.","🛏️")
+q("Where is Tim?","Between the presents","Behind the presents|On the presents","Between /bɪˈtwiːn/ — между.","🎁 🐈 🎁")
+order("Ключ под стулом.","The key is under the chair.","Under /ˈʌndə/ — под.")
+q("The books are on the ___. Выбери «полку».","shelf","wardrobe|carpet","A shelf /ʃelf/ — полка. A wardrobe — шкаф для одежды.","📚")
+q("Mum always ___ the dishes.","washes","wash|washs","После -sh добавляем -es, когда говорим о she.","🍽️")
+q("Foxy ___ up his toys every evening.","tidies","tidys|tidy","В tidy перед y стоит согласная. Меняем y на i и добавляем -es.")
+order("Мы обычно накрываем на стол.","We usually lay the table.","Usually ставим перед действием. Lay the table — накрывать на стол.")
+q("Foxy feeds Tim 0 days a week. He ___ feeds Tim.","never","often|sometimes","Never — никогда. Sometimes — иногда. Often — часто.","0 / 7")
+q("My sisters ___ the flowers every morning.","water","waters|watering","My sisters = they. К глаголу не добавляем -s.","🌷")
+q("___ you often make your bed?","Do","Does|Are","С I, you, we, they используем do.")
+order("Твой папа гуляет с собакой?","Does your dad walk the dog?","После does глагол walk остаётся без -s.")
+q("Foxy ___ like cold milk.","doesn’t","don’t|isn’t","Foxy = he. Для отрицания нужно doesn’t + like.")
+order("Мы не выносим мусор.","We don’t take out the rubbish.","После we ставим don’t и глагол без -s.")
+q("Does Tim sleep on your pillow? Ответь «нет».","No, he doesn’t.","No, he don’t.|No, he can’t.","В вопросе Does Tim …? и в ответе No, he doesn’t используется один помощник.")
+q("Where are Foxy and Tim?","In the living room","In the hall|In the kitchen","В начале истории друзья в гостиной.")
+q("How many presents are under the tree?","Three","Two|Four","Three presents — три подарка.")
+q("What has Foxy got in the big box?","A red ball","A gold star|A toy cat","Foxy opens a big box. There is a red ball in it.")
+q("Where does Tim find the star?","Behind the sofa","In the box|Under the tree","There здесь означает behind the sofa — за диваном.")
+order("Поздравь друзей с Рождеством и Новым годом!","Merry Christmas and a Happy New Year!","Happy New Year! — С Новым годом!")
+const key='foxyWinter1',all=Q.map((_,i)=>i);
+let ids=all,i=0,errors=[],past=[],saved,storage=true,chosen=[];
+try{const data=JSON.parse(localStorage.getItem(key)||'{}');past=data.past||[];saved=data.saved}catch{storage=false}
+function save(){try{localStorage.setItem(key,JSON.stringify({past,saved}))}catch{storage=false}historyList()}
+function historyList(){$('history').innerHTML=(!storage?'Сохранение недоступно. ':'')+(past.length?'<ol>'+past.map(r=>'<li>'+new Date(r.date).toLocaleString('ru-RU')+' · '+(r.retry?'Повторение':'Тест')+' · '+r.n+' / '+r.total+'</li>').join('')+'</ol><button onclick="clearPast()">Очистить результаты</button>':'Здесь появятся результаты после прохождения.')}
+function clearPast(){if(confirm('Удалить историю результатов?')){past=[];save()}}
+function lights(n){$("star").style.opacity=n===8?1:0;$('bulbs').innerHTML=rounds.map((r,j)=>{let x=85+j*90,y=8+184*x/800*(1-x/800);return '<circle cx="'+x+'" cy="'+y+'" r="8" stroke="#fff9" fill="'+(j<n?'#ffdc63" class="light':'#517588')+'"/>'}).join('')}
+function view(html,n,score){if(window.speechSynthesis) speechSynthesis.cancel();lights(n);$('score').textContent=score;app.innerHTML=html;window.scrollTo(0,0)}
+function btn(t,fn){return '<button class="go" onclick="'+fn+'">'+t+'</button>'}
+function start(list){ids=list.slice();i=0;errors=[];show()}
+function resume(){({ids,i,errors}=saved);if(saved.answered){i--;next()}else show()}
+function home(){view('<p class="tag">CHRISTMAS & NEW YEAR</p><h1>Frosya’s Christmas Quest</h1><p>Фрося, с ёлки пропала золотая звезда! Помоги Фоксику и Тиму её найти. За каждый раунд на гирлянде зажжётся огонёк.</p><div class="row">'+(saved?btn('Продолжить →','resume()')+'<button onclick="if(confirm(\'Начать заново?\'))start(all)">Начать заново</button>':btn('Начать приключение →','start(all)'))+'</div><small>8 раундов · 40 заданий · без таймера</small><details><summary>Что будем повторять?</summary><ol>'+rounds.map(r=>'<li>'+r[0]+' — '+r[1]+'</li>').join('')+'</ol>Устные задания выполняй вместе с учителем. Они не влияют на баллы.</details>',saved?Math.floor(8*saved.i/saved.ids.length):0,'English • Winter edition')}
+function shuffle(a){for(let k=a.length-1;k;k--){let j=Math.floor(Math.random()*(k+1));[a[k],a[j]]=[a[j],a[k]]}return a}
+function say(t){try{speechSynthesis.cancel();let u=new SpeechSynthesisUtterance(t);u.lang='en-GB';u.rate=.82;speechSynthesis.speak(u)}catch{}}
+function audio(fn){return window.speechSynthesis?'<button aria-label="Послушать" onclick="say('+fn+')">🔊 Послушать</button>':''}
+function show(){
+ saved={ids,i,errors};save();chosen=[];
+ let k=ids[i],r=Math.floor(k/5),a=Q[k],retry=ids.length!==40;
+ let opts=a.words?shuffle(a.words.map((w,j)=>j)):shuffle([a.a,...a.o]);
+ if(a.words&&opts.every((x,j)=>x===j))opts.reverse();
+ let body=a.type?'<form id="write"><div class="row"><input id="field" placeholder="Напиши по-английски" aria-label="Ответ" autocomplete="off" spellcheck="false" required maxlength="30"><button class="go">Проверить</button></div></form>':(a.words?'<small>Нажимай на слова по порядку</small><div class="answer" id="sentence">…</div>':'')+'<div id="choices" class="'+(a.words?'row':'grid')+'">'+opts.map(x=>'<button>'+(a.words?a.words[x]:x)+'</button>').join('')+'</div>'+(a.words?'<div class="row"><button id="undo" disabled>↶ Отменить</button><button class="go" id="check" disabled>Проверить</button></div>':'');
+ view('<div class="tag">'+(retry?'Повторение':(r+1)+' / 8')+' · '+rounds[r][0]+'</div><div class="strip">'+Array.from({length:retry?ids.length:5},(_,j)=>'<i class="'+(j<(retry?i:k%5)?'done':j===(retry?i:k%5)?'here':'')+'"></i>').join('')+'</div>'+(r===7&&k!==39?'<div class="note story">'+story+' '+audio('story')+'</div>':'')+(a.v?'<div class="pic">'+a.v+'</div>':'')+'<h2>'+a.p+'</h2><div id="task">'+body+'</div><div id="feedback" aria-live="polite"></div><details><summary>Пауза</summary><button onclick="home()">На главную</button></details>',retry?Math.floor(8*i/ids.length):r,'№ '+(i+1)+' / '+ids.length+'　★ '+(i-errors.length));
+ if(a.type){$('write').onsubmit=e=>{e.preventDefault();let t=$('field').value.trim().toLowerCase();if(t)answer(t)};return}
+ function update(){$('sentence').textContent=chosen.map(b=>b.textContent).join(' ')||'…';$('undo').disabled=!chosen.length;$('check').disabled=chosen.length!==opts.length}
+ for(let b of $('choices').children)b.onclick=()=>{if(a.words){chosen.push(b);b.disabled=true;update()}else answer(b.textContent)};
+ if(a.words){$('undo').onclick=()=>{chosen.pop().disabled=false;update()};$('check').onclick=()=>answer($('sentence').textContent)}
+}
+function answer(t){
+ let a=Q[ids[i]],ok=t===a.a;
+ if(!ok)errors.push(ids[i]);
+ for(let b of $('task').querySelectorAll('button,input')){b.disabled=true;if(b.textContent===a.a)b.className='good';else if(!ok&&b.textContent===t)b.className='bad'}
+ $('score').textContent='№ '+(i+1)+' / '+ids.length+'　★ '+(i+1-errors.length);
+ $('feedback').innerHTML='<div class="note '+(ok?'':'oops')+'"><b>'+(ok?'Great! ★ ':'Правильный ответ — ')+a.a+'</b><br>'+a.h+'</div><div class="row">'+audio('Q[ids[i]].a')+btn('Дальше →','next()')+'</div>';
+ $('feedback').scrollIntoView({block:'nearest'});
+ // Keep answered questions locked if the page is reopened.
+ saved={ids,i:i+1,errors,answered:true};save()
+}
+function next(){i++;if(ids.length===40&&i%5===0){let r=rounds[i/5-1];view('<div class="tag">★ '+i/5+' / 8</div><h1>'+(i===40?'The star is back!':'Ещё один огонёк!')+'</h1><p>Твой ход, Фрося! Ответь вслух.</p><h2>'+r[2]+'</h2>'+audio('rounds[i/5-1][2]')+'<details class="note"><summary>Как начать ответ?</summary>'+r[3]+'</details>'+btn(i===40?'Мой результат →':rounds[i/5][0]+' →','advance()'),i/5,'★ '+(i-errors.length))}else advance()}
+function advance(){if(i===ids.length)finish();else show()}
+function finish(){
+ let n=i-errors.length,retry=ids.length!==40;
+ past.unshift({date:Date.now(),n,total:i,retry});past=past.slice(0,30);saved=null;save();
+ let stats=rounds.map((r,j)=>{let count=ids.filter(x=>Math.floor(x/5)===j).length;return count?'<li>'+r[0]+' <b>'+(count-errors.filter(x=>Math.floor(x/5)===j).length)+' / '+count+'</b></li>':''}).join('');
+ view('<div class="tag">MERRY CHRISTMAS, FROSYA!</div><h1>'+(!errors.length?'Perfect!':'Well done!')+'</h1><div class="big">'+n+' / '+i+'</div><p>'+Math.round(n/i*100)+'% верных ответов</p><div class="row">'+(errors.length?btn('Повторить ошибки ('+errors.length+')','start(errors)'):'')+'<button onclick="start(all)">Пройти весь тест заново</button></div><details open><summary>Результаты по темам</summary><ol>'+stats+'</ol></details>'+(errors.length?'<details><summary>Разбор ошибок</summary><ol>'+errors.map(x=>'<li>'+Q[x].p+' → <b>'+Q[x].a+'</b><br>'+Q[x].h+'</li>').join('')+'</ol></details>':''),8,'★ '+n)
+}
+historyList();home()
+</script></html>
